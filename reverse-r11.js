@@ -1,6 +1,7 @@
 import {Mesh} from './engine-bay.js';
 import {SCALE} from './chassis-r8.js';
 import {DIMENSIONS,SERVICES as R10_SERVICES,materialFor as materialForR10,rotateYPoint} from './refinement-r10.js';
+import {applyCruze2014Exterior} from './body-cruze-2014.js';
 
 export const R11_DIMENSIONS={
   ...DIMENSIONS,
@@ -1229,10 +1230,10 @@ export function upgradeR11(parts){
     });
 
     add('headlamp_projectors_'+side,'헤드램프 듀얼 옵틱 리플렉터 · 방향지시등 '+side,'electrical',G_EXT,C.amber,m=>{
-      m.cyl([sign*5.55,2.14,9.50],.26,.14,2,20).cyl([sign*6.55,2.14,9.50],.24,.14,2,20);
-      m.box([sign*7.45,2.08,9.50],[.52,.44,.12]);
+      m.cyl([sign*5.35,1.82,8.12],.30,.22,2,20).cyl([sign*6.65,2.04,7.22],.26,.22,2,20);
+      m.box([sign*7.92,2.24,6.12],[.48,.42,.26]);
     },{
-      description:'크루즈 랩어라운드 헤드램프 내부의 상·하향등 듀얼 옵틱 배럴과 외측 앰버 턴시그널 반사부입니다.',
+      description:'크루즈 스웹트백 랩어라운드 헤드램프 내부의 상·하향등 듀얼 옵틱 배럴과 외측 앰버 턴시그널 반사부입니다.',
       materialSpec:'알루미늄 증착 BMC 리플렉터 + 앰버 아크릴 렌즈',
       oemRef:'GM 2014 Cruze Headlamp Internal Optics',
       matingParts:['headlight_'+(sign>0?'1':'-1'),'bay_headlamp_back_'+side],
@@ -1241,8 +1242,12 @@ export function upgradeR11(parts){
   }
 
   add('chin_spoiler','전방 범퍼 하부 에어로 에어댐 (친 스포일러)','body',G_EXT,C.rubber,m=>{
-    m.box([0,-.94,9.14],[16.8,.22,.46]);
-    for(const s of [-1,1]) m.box([s*7.65,-.94,8.25],[.46,.22,1.65]);
+    const pts=[];
+    for(let k=0;k<=16;k++){
+      const u=-1+2*k/16, au=Math.abs(u);
+      pts.push([u*8.10,-3.08-.24*Math.pow(au,1.8),8.95-2.15*Math.pow(au,2.3)]);
+    }
+    m.tube(pts,.14,10);
   },{
     description:'전방 범퍼 하단 공기 흐름을 정류해 하부 양력을 줄이고 라디에이터 냉각 압력차를 높이는 유연성 고무 에어댐입니다.',
     materialSpec:'TPO 내충격 열가소성 엘라스토머',
@@ -1253,37 +1258,37 @@ export function upgradeR11(parts){
 
   // Windshield Wiper Assemblies (Driver +X, Passenger -X)
   add('wiper_L','운전석 앞유리 와이퍼 암 · 플랫 블레이드','body',G_EXT,C.dark,m=>{
-    m.cyl([4.20,3.25,-4.45],.12,.22,1,14);
-    m.tube([[4.20,3.35,-4.45],[2.40,3.62,-5.22],[.15,3.72,-5.45]],.055,10);
-    m.box([2.25,3.65,-5.30],[4.85,.09,.12]);
+    m.cyl([4.20,3.30,-4.90],.12,.22,1,14);
+    m.tube([[4.20,3.42,-4.90],[2.35,3.72,-5.45],[.15,3.82,-5.62]],.055,10);
+    m.box([2.25,3.78,-5.52],[4.85,.09,.12]);
   },{
     description:'카울 링크 모터에 의해 구동되는 운전석 측 에어로 플랫 와이퍼 암과 그라파이트 코팅 고무 블레이드입니다. 와이퍼 작동 시 앞유리 곡면을 따라 왕복합니다.',
     materialSpec:'스프링강 스파인 + 그라파이트 코팅 천연고무',
     oemRef:'GM 95971328 (Driver 24-inch Wiper Arm & Blade 참고)',
     matingParts:['bay_cowl','windshield'],
     fastening:'M10 스플라인 너트 체결',
-    meta:{r11Wiper:{pivot:[4.20,3.35,-4.45],phase:0}}
+    meta:{r11Wiper:{pivot:[4.20,3.42,-4.90],phase:0}}
   });
 
   add('wiper_R','조수석 앞유리 와이퍼 암 · 플랫 블레이드','body',G_EXT,C.dark,m=>{
-    m.cyl([-.35,3.25,-4.45],.12,.22,1,14);
-    m.tube([[-.35,3.35,-4.45],[-2.45,3.60,-5.22],[-4.65,3.68,-5.45]],.055,10);
-    m.box([-2.55,3.62,-5.30],[4.20,.09,.12]);
+    m.cyl([-.35,3.30,-4.90],.12,.22,1,14);
+    m.tube([[-.35,3.42,-4.90],[-2.45,3.68,-5.45],[-4.65,3.74,-5.62]],.055,10);
+    m.box([-2.55,3.72,-5.52],[4.20,.09,.12]);
   },{
     description:'운전석 와이퍼와 동기화된 병렬(Tandem) 방식의 조수석 측 플랫 와이퍼 암과 블레이드입니다.',
     materialSpec:'스프링강 스파인 + 천연고무 블레이드',
     oemRef:'GM 95971329 (Passenger 18-inch Wiper Arm & Blade 참고)',
     matingParts:['bay_cowl','windshield'],
     fastening:'M10 스플라인 너트 체결',
-    meta:{r11Wiper:{pivot:[-.35,3.35,-4.45],phase:.08}}
+    meta:{r11Wiper:{pivot:[-.35,3.42,-4.90],phase:.08}}
   });
 
-  // 4x Exterior Door Pull Handles (move with doors!)
+  // 4x Exterior Door Pull Handles (move with doors! aligned on sculpted shoulder crease)
   for(const sign of [-1,1]){
-    for(const [type,z] of [['front',-14.2],['rear',-24.6]]){
+    for(const [type,z,yH,xH] of [['front',-14.2,2.02,8.92],['rear',-23.6,2.40,8.92]]){
       add('door_handle_'+type+'_'+sign,'외부 도어 풀 핸들 '+type+' '+sign,'body',G_EXT,C.chrome,m=>{
-        m.box([sign*8.52,2.08,z],[.16,.24,1.38]);
-        m.box([sign*8.42,2.08,z-.58],[.16,.26,.22]).box([sign*8.42,2.08,z+.58],[.16,.26,.22]);
+        m.box([sign*xH,yH,z],[.15,.26,1.52]);
+        m.box([sign*(xH-.14),yH,z-.64],[.16,.28,.24]).box([sign*(xH-.14),yH,z+.64],[.16,.28,.24]);
       },{
         description:'그립형 외부 도어 풀 핸들 및 키 실린더 캡입니다. 도어 개폐 시 해당 도어 힌지 축을 기준으로 함께 회전합니다.',
         materialSpec:'도장/크롬 마감 PA66-GF30 + 내부 리턴 스프링',
@@ -1295,10 +1300,10 @@ export function upgradeR11(parts){
     }
   }
 
-  add('roof_antenna','루프 후단 통합형 안테나 베이스 (FM/DMB/GPS)','electrical',G_EXT,C.dark,m=>{
-    m.box([0,9.32,-21.85],[.36,.16,.95]).tube([[0,9.38,-22.15],[0,9.44,-22.65]],.038,10);
+  add('roof_antenna','루프 후단 샤크핀 통합 안테나 (FM/DMB/GPS)','electrical',G_EXT,C.dark,m=>{
+    m.box([0,9.14,-22.05],[.38,.20,1.05]).tube([[0,9.20,-21.75],[0,9.42,-22.45]],.07,10);
   },{
-    description:'루프 후단 중앙에 장착되는 저형상 통합 안테나 베이스입니다. 차량 전고 1,475mm 제원 범위 내로 배치됩니다.',
+    description:'루프 후단 중앙에 장착되는 에어로 샤크핀 통합 안테나입니다. 차량 전고 1,475mm 제원 범위 내로 배치됩니다.',
     materialSpec:'ASA 내후성 커버 + PCB 증폭기',
     oemRef:'GM 13279184 (Roof Radio Antenna Base 참고)',
     matingParts:['roof','r9_roof_loom'],
@@ -1306,9 +1311,9 @@ export function upgradeR11(parts){
   });
 
   add('trunk_garnish','트렁크 리드 크롬 가니시 · 후방 엠블럼 & 번호판 포켓','body',G_EXT,C.chrome,m=>{
-    m.box([0,1.95,-36.56],[6.40,.26,.10]);
-    m.box([0,2.35,-36.57],[1.05,.30,.08]);
-    m.box([0,1.22,-36.54],[3.60,.92,.06]);
+    m.box([0,2.88,-36.40],[5.60,.24,.10]);
+    m.box([0,3.32,-36.34],[1.10,.32,.10]);
+    m.box([0,2.10,-36.32],[3.40,.92,.08]);
   },{
     description:'후면 트렁크 리드의 크롬 장식 가니시 바, 쉐보레 후방 보타이 엠블럼, 번호판 장착 포켓 및 터치패드 스위치부입니다.',
     materialSpec:'크롬 도금 ABS + 방수 번호판 램프 하우징',
@@ -1318,8 +1323,10 @@ export function upgradeR11(parts){
   });
 
   add('rear_reflectors','리어 범퍼 반사경 (좌·우) · 하부 디퓨저 트림','body',G_EXT,C.red,m=>{
-    for(const s of [-1,1]) m.box([s*6.85,-.22,-36.56],[1.65,.24,.10]);
-    m.box([0,-.74,-36.54],[14.4,.32,.14]);
+    for(const s of [-1,1]) m.box([s*6.45,-1.65,-35.82],[1.45,.24,.12]);
+    const pts=[];
+    for(let k=0;k<=14;k++){const u=-1+2*k/14,au=Math.abs(u);pts.push([u*7.4,-2.95-.12*au*au,-36.36+1.25*Math.pow(au,2.3)]);}
+    m.tube(pts,.22,10);
   },{
     description:'야간 후방 시인성을 확보하는 리어 범퍼 좌·우 적색 리플렉터와 블랙 하부 디퓨저 스커트입니다.',
     materialSpec:'PMMA 프리즘 반사경 + 무광 PP 디퓨저',
@@ -1329,7 +1336,7 @@ export function upgradeR11(parts){
   });
 
   add('chmsl_lamp','보조제동등 (CHMSL · 상단 중앙 LED 스톱램프)','electrical',G_EXT,C.red,m=>{
-    m.box([0,8.52,-23.65],[2.45,.22,.28]);
+    m.box([0,8.58,-23.72],[2.45,.22,.28]);
   },{
     description:'리어 글라스 상단 내측에 장착되어 제동 시 후속 차량에 즉각적인 시그널을 전달하는 고휘도 LED 보조제동등입니다.',
     materialSpec:'적색 PMMA 렌즈 + LED 어레이 PCB',
@@ -1473,15 +1480,23 @@ export function upgradeR11(parts){
 
   next.push(...added);
 
-  // Enrich all parts with R11 PBR materials and R11 service stages without altering existing R10 geometry
-  for(const p of next){
+  // Apply Class-A 2014 Chevrolet Cruze (J300) sculpted exterior surfacing across all body panels
+  const sculpted = applyCruze2014Exterior(next);
+  const finalParts = sculpted.parts;
+  for(const ep of sculpted.added){
+    added.push(ep);
+    groups[G_EXT]=(groups[G_EXT]||0)+1;
+  }
+
+  // Enrich all parts with R11 PBR materials and R11 service stages without altering existing R10 mechanical geometry
+  for(const p of finalParts){
     p.meta.material=materialForR11(p);
     const svc=serviceGroupForR11(p);
     if(svc){p.meta.service=svc[0];p.meta.serviceStage=svc[1];}
   }
 
   return {
-    parts:next,
+    parts:finalParts,
     added:added.map(p=>p.id),
     addedCount:added.length,
     groups,
@@ -1489,7 +1504,7 @@ export function upgradeR11(parts){
     dimensions:R11_DIMENSIONS,
     systemSpecs:R11_SYSTEM_SPECS,
     limits:[
-      'R11 expands the 2014 Chevrolet Cruze 1.4T (J300 / Delta II) educational reverse-engineering model to 1,000+ assemblies while preserving R4–R10 archives and calibrated 4605×1790×1475mm exterior envelope.',
+      'R11 sculpts the 2014 Chevrolet Cruze 1.4T (J300 / Delta II) Class-A parametric exterior silhouette and expands internal assemblies to 1,020+ objects while preserving R4–R10 archives and calibrated 4605×1790×1475mm exterior envelope.',
       'Part numbers and material specs reference public GM J300/LUJ/6T40 technical literature and US replacement catalogs; Korean VIN/RPO fitment, CAD tolerances, FEA stress and full-mesh interference remain uncertified.'
     ]
   };

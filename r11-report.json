@@ -26,7 +26,7 @@
   "measuredDimensions": {
     "lengthMM": 4604.999985165066,
     "widthMM": 1790,
-    "heightMM": 1475.000018310547,
+    "heightMM": 1474.9580052481758,
     "frontOverhangMM": 954.9999639723036,
     "rearOverhangMM": 965.0000211927626
   },
@@ -41,9 +41,9 @@
     "rimDiameterMM": 406.4,
     "reference": "https://www.chevrolet.co.kr/content/dam/chevrolet/as/kr/ko/index/owner-manuals/02-pdfs/cruze/12-technical-data.pdf"
   },
-  "webObjects": 1017,
-  "exportMeshes": 1013,
-  "r11Added": 133,
+  "webObjects": 1028,
+  "exportMeshes": 1024,
+  "r11Added": 144,
   "systems": 17,
   "systemCounts": {
     "engine": 114,
@@ -61,7 +61,7 @@
     "fuel": 13,
     "hvac": 67,
     "interior": 249,
-    "body": 51,
+    "body": 62,
     "wheels": 32
   },
   "r11Groups": {
@@ -73,7 +73,7 @@
     "배기·촉매·열차폐": 9,
     "연료·EVAP 시스템": 6,
     "BIW 충돌 골격": 14,
-    "2014 크루즈 외장 아이덴티티": 18,
+    "2014 크루즈 외장 아이덴티티": 29,
     "전장·CAN-Bus·안전": 10
   },
   "systemSpecs": [
@@ -140,11 +140,11 @@
     "rear_susp",
     "exhaust_fuel"
   ],
-  "totalVertices": 403271,
-  "totalTriangles": 518956,
+  "totalVertices": 410763,
+  "totalTriangles": 530580,
   "exportUnits": "metres",
-  "exportBytes": 17280396,
-  "exportSha256": "f07683eb8aff1ae58298c178c4945198a44b1229ce9f1de798e2c03931f717dc",
+  "exportBytes": 17626060,
+  "exportSha256": "7ff36214e81ef1c4609b8808961ed7c1171c7eb72692c4aeb361ab30ce13fe8e",
   "connections": [
     {
       "id": "cvvt-cam-intake",
@@ -3260,16 +3260,16 @@
         "r11_bowtie_emblem"
       ],
       "sizeMM": [
-        803.5,
-        82.5,
-        13.4
+        765.7,
+        101.4,
+        66
       ],
       "centerMM": [
         0,
-        196.9,
-        940.5
+        94.5,
+        920.9
       ],
-      "triangles": 228
+      "triangles": 1056
     },
     {
       "id": "r11_grille_lower",
@@ -3286,16 +3286,16 @@
         "radiator"
       ],
       "sizeMM": [
-        928.8,
-        134.2,
-        13.4
+        904.9,
+        204.9,
+        40.5
       ],
       "centerMM": [
         0,
-        31.8,
-        940.5
+        -128.3,
+        933.7
       ],
-      "triangles": 276
+      "triangles": 1472
     },
     {
       "id": "r11_bowtie_emblem",
@@ -3312,16 +3312,16 @@
         "front_fascia"
       ],
       "sizeMM": [
-        835.3,
-        47.7,
-        14.4
+        164.1,
+        55.7,
+        19.9
       ],
       "centerMM": [
         0,
-        127.3,
-        946
+        9,
+        945.1
       ],
-      "triangles": 36
+      "triangles": 24
     },
     {
       "id": "r11_foglamp_R",
@@ -3337,16 +3337,16 @@
         "plus_front_harness"
       ],
       "sizeMM": [
-        184,
-        77.6,
-        19.4
+        236.7,
+        113.4,
+        133.7
       ],
       "centerMM": [
-        -671.3,
-        27.8,
-        941.5
+        -612.6,
+        -134.2,
+        859.3
       ],
-      "triangles": 604
+      "triangles": 804
     },
     {
       "id": "r11_headlamp_projectors_R",
@@ -3362,14 +3362,14 @@
         "bay_headlamp_back_R"
       ],
       "sizeMM": [
-        240.7,
-        53.7,
-        13.9
+        309.3,
+        92.5,
+        222.8
       ],
       "centerMM": [
-        -646.4,
-        211.8,
-        944.7
+        -656.8,
+        197.4,
+        707
       ],
       "triangles": 172
     },
@@ -3387,16 +3387,16 @@
         "plus_front_harness"
       ],
       "sizeMM": [
-        184,
-        77.6,
-        19.4
+        236.7,
+        113.4,
+        133.7
       ],
       "centerMM": [
-        671.3,
-        27.8,
-        941.5
+        612.6,
+        -134.2,
+        859.3
       ],
-      "triangles": 604
+      "triangles": 804
     },
     {
       "id": "r11_headlamp_projectors_L",
@@ -3412,14 +3412,14 @@
         "bay_headlamp_back_L"
       ],
       "sizeMM": [
-        240.7,
-        53.7,
-        13.9
+        309.3,
+        92.5,
+        222.8
       ],
       "centerMM": [
-        646.4,
-        211.8,
-        944.7
+        656.8,
+        197.4,
+        707
       ],
       "triangles": 172
     },
@@ -3437,16 +3437,16 @@
         "bay_lower_support"
       ],
       "sizeMM": [
-        1670.7,
-        21.9,
-        193.4
+        1624.6,
+        50.3,
+        239.9
       ],
       "centerMM": [
         0,
-        -93.5,
-        835.1
+        -318.2,
+        784
       ],
-      "triangles": 36
+      "triangles": 340
     },
     {
       "id": "r11_wiper_L",
@@ -3463,13 +3463,13 @@
       ],
       "sizeMM": [
         482.3,
-        62.9,
-        116.8
+        67.8,
+        89
       ],
       "centerMM": [
         223.8,
-        343.7,
-        -489
+        351.2,
+        -519.8
       ],
       "triangles": 128
     },
@@ -3487,14 +3487,14 @@
         "windshield"
       ],
       "sizeMM": [
-        439.8,
-        58.9,
-        116.8
+        439.7,
+        59.9,
+        89
       ],
       "centerMM": [
-        -243.1,
-        341.7,
-        -489
+        -243,
+        347.2,
+        -519.8
       ],
       "triangles": 128
     },
@@ -3512,13 +3512,13 @@
         "r10_door_frame_front_-1"
       ],
       "sizeMM": [
-        25.9,
-        25.9,
-        137.2
+        29.3,
+        27.8,
+        151.2
       ],
       "centerMM": [
-        -842.3,
-        206.8,
+        -879.8,
+        200.9,
         -1412.1
       ],
       "triangles": 36
@@ -3537,14 +3537,14 @@
         "r10_door_frame_rear_-1"
       ],
       "sizeMM": [
-        25.9,
-        25.9,
-        137.2
+        29.3,
+        27.8,
+        151.2
       ],
       "centerMM": [
-        -842.3,
-        206.8,
-        -2446.3
+        -879.8,
+        238.7,
+        -2346.9
       ],
       "triangles": 36
     },
@@ -3562,13 +3562,13 @@
         "r10_door_frame_front_1"
       ],
       "sizeMM": [
-        25.9,
-        25.9,
-        137.2
+        29.3,
+        27.8,
+        151.2
       ],
       "centerMM": [
-        842.3,
-        206.8,
+        879.8,
+        200.9,
         -1412.1
       ],
       "triangles": 36
@@ -3587,20 +3587,20 @@
         "r10_door_frame_rear_1"
       ],
       "sizeMM": [
-        25.9,
-        25.9,
-        137.2
+        29.3,
+        27.8,
+        151.2
       ],
       "centerMM": [
-        842.3,
-        206.8,
-        -2446.3
+        879.8,
+        238.7,
+        -2346.9
       ],
       "triangles": 36
     },
     {
       "id": "r11_roof_antenna",
-      "name": "루프 후단 통합형 안테나 베이스 (FM/DMB/GPS)",
+      "name": "루프 후단 샤크핀 통합 안테나 (FM/DMB/GPS)",
       "system": "electrical",
       "systemLabel": "전장",
       "group": "2014 크루즈 외장 아이덴티티",
@@ -3612,14 +3612,14 @@
         "r9_roof_loom"
       ],
       "sizeMM": [
-        35.8,
-        23.5,
-        127.2
+        37.8,
+        44.1,
+        104.4
       ],
       "centerMM": [
         0,
-        930.6,
-        -2189.2
+        921,
+        -2192.8
       ],
       "triangles": 52
     },
@@ -3638,14 +3638,14 @@
         "r9_trunk_latch"
       ],
       "sizeMM": [
-        636.4,
-        173,
-        9.9
+        556.9,
+        183,
+        16.9
       ],
       "centerMM": [
         0,
-        162.1,
-        -3635.7
+        254.6,
+        -3616.3
       ],
       "triangles": 36
     },
@@ -3662,16 +3662,16 @@
         "rear_fascia"
       ],
       "sizeMM": [
-        1526.5,
-        79.6,
-        13.9
+        1486.3,
+        173.9,
+        166.8
       ],
       "centerMM": [
         0,
-        -49.7,
-        -3633.7
+        -239.1,
+        -3554.3
       ],
-      "triangles": 36
+      "triangles": 324
     },
     {
       "id": "r11_chmsl_lamp",
@@ -3694,8 +3694,8 @@
       ],
       "centerMM": [
         0,
-        847.3,
-        -2351.9
+        853.2,
+        -2358.8
       ],
       "triangles": 12
     },
@@ -3958,10 +3958,296 @@
         -2471.2
       ],
       "triangles": 184
+    },
+    {
+      "id": "r11_front_fender_L",
+      "name": "전방 우측 스컬프티드 펜더 (휠아치 플레어)",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "GA 아연도금 프레스 강판 (0.7mm)",
+      "oemRef": "GM 95092195 (RH Front Fender 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "front_fascia",
+        "hood",
+        "front_door_L",
+        "wheelarch_FL"
+      ],
+      "sizeMM": [
+        143.2,
+        648.3,
+        1017.3
+      ],
+      "centerMM": [
+        -823.4,
+        -25.9,
+        -76.1
+      ],
+      "triangles": 2320
+    },
+    {
+      "id": "r11_front_fender_R",
+      "name": "전방 좌측 스컬프티드 펜더 (휠아치 플레어)",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "GA 아연도금 프레스 강판 (0.7mm)",
+      "oemRef": "GM 95092194 (LH Front Fender 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "front_fascia",
+        "hood",
+        "front_door_R",
+        "wheelarch_FR"
+      ],
+      "sizeMM": [
+        143.2,
+        648.3,
+        1017.3
+      ],
+      "centerMM": [
+        823.4,
+        -25.9,
+        -76.1
+      ],
+      "triangles": 2320
+    },
+    {
+      "id": "r11_rear_quarter_L",
+      "name": "후방 우측 쿼터 패널 (리어 펜더·헌치)",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "GA 아연도금 일체 프레스 강판 (0.75mm)",
+      "oemRef": "GM 95961820 (RH Rear Quarter Panel 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "rear_door_L",
+        "rear_fascia",
+        "trunk_lid",
+        "taillight_-1"
+      ],
+      "sizeMM": [
+        279.3,
+        760.6,
+        1215.2
+      ],
+      "centerMM": [
+        -755.3,
+        36.2,
+        -2912.7
+      ],
+      "triangles": 2320
+    },
+    {
+      "id": "r11_rear_quarter_R",
+      "name": "후방 좌측 쿼터 패널 (리어 펜더·헌치)",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "GA 아연도금 일체 프레스 강판 (0.75mm)",
+      "oemRef": "GM 95961819 (LH Rear Quarter Panel 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "rear_door_R",
+        "rear_fascia",
+        "trunk_lid",
+        "taillight_1"
+      ],
+      "sizeMM": [
+        279.3,
+        760.6,
+        1215.2
+      ],
+      "centerMM": [
+        755.3,
+        36.2,
+        -2912.7
+      ],
+      "triangles": 2320
+    },
+    {
+      "id": "r11_rocker_skirt_L",
+      "name": "사이드 로커 스커트 몰딩 R",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "도장 PP+EPDM 내충격 사이드 스커트",
+      "oemRef": "GM 13265694 (Side Rocker Sill Molding 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "sill_L",
+        "front_fender_L",
+        "rear_quarter_L"
+      ],
+      "sizeMM": [
+        64.5,
+        97.9,
+        1904.4
+      ],
+      "centerMM": [
+        -790,
+        -304.1,
+        -1345
+      ],
+      "triangles": 528
+    },
+    {
+      "id": "r11_rocker_skirt_R",
+      "name": "사이드 로커 스커트 몰딩 L",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "도장 PP+EPDM 내충격 사이드 스커트",
+      "oemRef": "GM 13265693 (Side Rocker Sill Molding 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "sill_R",
+        "front_fender_R",
+        "rear_quarter_R"
+      ],
+      "sizeMM": [
+        64.5,
+        97.9,
+        1904.4
+      ],
+      "centerMM": [
+        790,
+        -304.1,
+        -1345
+      ],
+      "triangles": 528
+    },
+    {
+      "id": "r11_grille_chrome",
+      "name": "듀얼포트 그릴 크롬 서라운드 몰딩",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "크롬 도금 ABS 외장 몰딩",
+      "oemRef": "GM 95225617 (Dual-Port Grille Chrome Trim 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "r11_grille_upper",
+        "r11_grille_lower",
+        "front_fascia"
+      ],
+      "sizeMM": [
+        926.6,
+        397,
+        58.9
+      ],
+      "centerMM": [
+        0.2,
+        -43.3,
+        924.6
+      ],
+      "triangles": 1040
+    },
+    {
+      "id": "r11_belt_chrome_L",
+      "name": "사이드 윈도우 벨트라인 크롬 몰딩 R",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "SUS304 스테인리스 벨트 몰딩",
+      "oemRef": "GM 95961844 (Window Beltline Chrome Molding 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "front_door_L",
+        "rear_door_L"
+      ],
+      "sizeMM": [
+        23.9,
+        97.9,
+        2039.1
+      ],
+      "centerMM": [
+        -840,
+        333.2,
+        -1616
+      ],
+      "triangles": 304
+    },
+    {
+      "id": "r11_belt_chrome_R",
+      "name": "사이드 윈도우 벨트라인 크롬 몰딩 L",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "SUS304 스테인리스 벨트 몰딩",
+      "oemRef": "GM 95961843 (Window Beltline Chrome Molding 참고)",
+      "fastening": "M6 펜더 볼트 및 스냅 클립 체결",
+      "matingParts": [
+        "front_door_R",
+        "rear_door_R"
+      ],
+      "sizeMM": [
+        23.9,
+        97.9,
+        2039.1
+      ],
+      "centerMM": [
+        840,
+        333.2,
+        -1616
+      ],
+      "triangles": 304
+    },
+    {
+      "id": "r11_quarter_glass_L",
+      "name": "C필러 리어 쿼터 고정 유리 R (6-윈도우)",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "강화 안전 유리 (3.5mm) + EPDM 캡슐화",
+      "oemRef": "GM 95961872 (Rear Quarter Fixed Glass 참고)",
+      "fastening": "우레탄 접착 실링",
+      "matingParts": [
+        "C_pillar_L",
+        "rear_quarter_L"
+      ],
+      "sizeMM": [
+        192.6,
+        393.6,
+        348.1
+      ],
+      "centerMM": [
+        -730.7,
+        570.9,
+        -2570.6
+      ],
+      "triangles": 12
+    },
+    {
+      "id": "r11_quarter_glass_R",
+      "name": "C필러 리어 쿼터 고정 유리 L (6-윈도우)",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "강화 안전 유리 (3.5mm) + EPDM 캡슐화",
+      "oemRef": "GM 95961871 (Rear Quarter Fixed Glass 참고)",
+      "fastening": "우레탄 접착 실링",
+      "matingParts": [
+        "C_pillar_R",
+        "rear_quarter_R"
+      ],
+      "sizeMM": [
+        192.6,
+        393.6,
+        348.1
+      ],
+      "centerMM": [
+        730.7,
+        570.9,
+        -2570.6
+      ],
+      "triangles": 12
     }
   ],
   "limits": [
-    "R11 expands the 2014 Chevrolet Cruze 1.4T (J300 / Delta II) educational reverse-engineering model to 1,000+ assemblies while preserving R4–R10 archives and calibrated 4605×1790×1475mm exterior envelope.",
+    "R11 sculpts the 2014 Chevrolet Cruze 1.4T (J300 / Delta II) Class-A parametric exterior silhouette and expands internal assemblies to 1,020+ objects while preserving R4–R10 archives and calibrated 4605×1790×1475mm exterior envelope.",
     "Part numbers and material specs reference public GM J300/LUJ/6T40 technical literature and US replacement catalogs; Korean VIN/RPO fitment, CAD tolerances, FEA stress and full-mesh interference remain uncertified."
   ],
   "r9Scope": {

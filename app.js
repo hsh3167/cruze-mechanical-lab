@@ -106,22 +106,40 @@ void main(){vec4 wp=uModel*vec4(aPosition,1.0);vPos=wp.xyz;vNormal=normalize(tra
 const FRAG=`#version 300 es
 precision highp float;
 in vec3 vNormal;in vec3 vPos;
-uniform vec3 uColor;uniform vec3 uEye;uniform float uAlpha;uniform float uSelect;uniform float uCase;uniform float uSlice;uniform float uSliceAxis;uniform float uSlicePosition;uniform float uGlow;uniform float uRoughness;uniform float uMetallic;uniform float uSpecular;
+uniform vec3 uColor;uniform vec3 uEye;uniform float uAlpha;uniform float uSelect;uniform float uCase;uniform float uSlice;uniform float uSliceAxis;uniform float uSlicePosition;uniform float uGlow;uniform float uRoughness;uniform float uMetallic;uniform float uSpecular;uniform float uClearcoat;
 out vec4 outColor;
 void main(){
   if(uSlice>.5){
     float coord = uSliceAxis<.5 ? vPos.x : (uSliceAxis<1.5 ? vPos.y : vPos.z);
     if(uCase>.5 && coord>uSlicePosition) discard;
   }
-  vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;vec3 light=normalize(vec3(-.56,.86,1.0));
-  float diffuse=max(dot(n,light),0.0);float secondary=max(dot(n,normalize(vec3(.7,.25,-.5))),0.0);
+  vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;
+  vec3 view=normalize(uEye-vPos);
+  vec3 light=normalize(vec3(-.52,.88,1.0));
+  vec3 fill=normalize(vec3(.78,.32,-.45));
+  vec3 rimL=normalize(vec3(.18,.55,-1.0));
+  float diffuse=max(dot(n,light),0.0);
+  float secondary=max(dot(n,fill),0.0);
+  float rim=max(dot(n,rimL),0.0);
   float sky=clamp(.5+.5*n.y,0.0,1.0);
-  vec3 color=uColor*(.30+.59*diffuse+.20*secondary+.12*sky);
-  vec3 view=normalize(uEye-vPos);vec3 halfv=normalize(view+light);
-  float spec=pow(max(dot(n,halfv),0.0),mix(100.0,5.0,uRoughness))*uSpecular;
-  color*=1.0-uMetallic*.12; color+=uMetallic*uColor*sky*.18;
+  vec3 base=uColor*(.26+.58*diffuse+.22*secondary+.12*rim+.14*sky);
+  vec3 halfv=normalize(view+light);
+  float spec=pow(max(dot(n,halfv),0.0),mix(110.0,6.0,uRoughness))*uSpecular;
+  // Procedural automotive studio reflection (ceiling softbox + horizon line + floor)
+  vec3 refl=reflect(-view,n);
+  float horizon=smoothstep(-.08,.12,refl.y);
+  float softbox=smoothstep(.48,.92,refl.y)*(.65+.35*smoothstep(.2,.8,abs(refl.x)));
+  float band=exp(-pow((refl.y-.16)*7.5,2.0))*.55;
+  vec3 envCol=mix(vec3(.07,.11,.16),vec3(.42,.56,.68),horizon)+vec3(.62,.74,.84)*softbox+vec3(.88,.93,.98)*band;
+  float ndv=clamp(dot(n,view),0.0,1.0);
+  float fresnel=0.04+0.96*pow(1.0-ndv,4.5);
+  vec3 color=base*(1.0-uMetallic*.22)+uMetallic*mix(uColor,envCol,.62)*(.26+.35*fresnel);
+  if(uClearcoat>.5){
+    float coatSpec=pow(max(dot(n,halfv),0.0),140.0)*.85;
+    color=mix(color,envCol,fresnel*.48)+vec3(coatSpec);
+  }
   color+=vec3(spec)+uSelect*vec3(.18,.30,.28)+uGlow*vec3(1.15,.48,.04);
-  outColor=vec4(pow(color,vec3(.92)),uAlpha);
+  outColor=vec4(pow(max(color,vec3(0.0)),vec3(.92)),uAlpha);
 }`;
 const LINEVERT=`#version 300 es
 precision highp float;in vec3 aPosition;uniform mat4 uViewProj;uniform mat4 uModel;void main(){gl_Position=uViewProj*uModel*vec4(aPosition,1.0);gl_PointSize=5.0;}`;
@@ -138,7 +156,7 @@ class WebGLViewer {
     this.lineProgram=this.programFrom(LINEVERT,LINEFRAG);
     this.parts=[];this.eye=[0,0,0];this.vp=mat.id();
     this.loc={};
-    for(let n of ['uModel','uViewProj','uColor','uEye','uAlpha','uSelect','uCase','uSlice','uSliceAxis','uSlicePosition','uGlow','uRoughness','uMetallic','uSpecular'])this.loc[n]=gl.getUniformLocation(this.program,n);
+    for(let n of ['uModel','uViewProj','uColor','uEye','uAlpha','uSelect','uCase','uSlice','uSliceAxis','uSlicePosition','uGlow','uRoughness','uMetallic','uSpecular','uClearcoat'])this.loc[n]=gl.getUniformLocation(this.program,n);
     this.lineLoc={};
     for(let n of ['uViewProj','uModel','uRGBA'])this.lineLoc[n]=gl.getUniformLocation(this.lineProgram,n);
     this.makeGrid();
@@ -155,6 +173,10 @@ class WebGLViewer {
       return {...part,vao,count:indices.length,center:part.bounds[0].map((v,i)=>(v+part.bounds[1][i])*.5),model:mat.id(),rgb:hexColor(part.color)};
     });
     this.partById=new Map(this.parts.map(p=>[p.id,p]));
+  }
+  setPaint(hex){
+    const rgb=hexColor(hex);
+    for(const p of this.parts) if(p.meta?.paintable){p.color=hex;p.rgb=rgb;}
   }
   makeGrid(){const gl=this.gl;const vertices=[];for(let x=-50;x<=50;x+=2){vertices.push(x,-5.35,-50,x,-5.35,50)}for(let z=-50;z<=50;z+=2){vertices.push(-50,-5.35,z,50,-5.35,z)}this.gridCount=vertices.length/3;this.grid=gl.createVertexArray();gl.bindVertexArray(this.grid);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);const loc=gl.getAttribLocation(this.lineProgram,'aPosition');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);gl.bindVertexArray(null);}
   calcPose(part){
@@ -202,6 +224,7 @@ class WebGLViewer {
     const gl=this.gl,material=part.meta.material||{roughness:.7,metallic:0,specular:.18};
     const sliceable=state.section&&(state.cutAxis!==2||['block','liners','head','valvecover','oilpan','gearbox','r11_timing_cover','floorpan','roof','hood','front_door_L','front_door_R','rear_door_L','rear_door_R'].includes(part.id)||['body','structure','interior'].includes(part.system));
     gl.uniform1f(this.loc.uRoughness,material.roughness);gl.uniform1f(this.loc.uMetallic,material.metallic);gl.uniform1f(this.loc.uSpecular,material.specular);
+    gl.uniform1f(this.loc.uClearcoat,material.clearcoat?1:0);
     gl.uniformMatrix4fv(this.loc.uModel,false,part.model);gl.uniform3fv(this.loc.uColor,part.rgb);gl.uniform1f(this.loc.uAlpha,alpha);
     gl.uniform1f(this.loc.uSelect,state.selected===part.id?.65:0);
     gl.uniform1f(this.loc.uCase,sliceable?1:0);
@@ -320,7 +343,7 @@ function setMode(name){
     underbody_lines:{visible:['exhaust','fuel','brakes','electrical','structure','suspension'],selected:'r11_exhaust_flexpipe',badge:'R11 역설계 · 배기·촉매·방열판 & 연료·EVAP 하부 하드라인',text:'터보 V-밴드, 주름 플렉스 파이프, 전·후단 O2 센서, 엠보싱 알루미늄 방열판, 연료탱크 스트랩·FTP 센서·하부 하드라인 배치를 확인합니다.',title:'하부 배기·연료·열차폐',cam:[0,-2.0,-18.0,44,-.52,.28]},
     biw:{visible:['structure','body','electrical'],selected:'r11_crashbox_FR',badge:'R11 역설계 · GM Delta II BIW 충돌 안전 케이지',text:'전·후방 크래시 박스, 보행자 임팩트 빔, 3열 루프 크로스 보우, B필러 1500MPa 보론강 보강재, 도어 사이드 임팩트 빔의 하중 분산 경로입니다.',title:'Delta II BIW 안전 골격',cam:[0,1.2,-15.0,62,-.58,.32]},
     bay:{visible:all,selected:'bay_upper_support',badge:'R11 · 본네트 아래 엔진룸 · 터보 · 정비 포인트',text:'전방 지지대, 터보 BPV·부스트 솔레노이드, MAF/T-MAP 센서, 메가퓨즈 블록, 4점 마운트와 냉각·흡기 경로를 관찰합니다.',title:'본네트 아래 엔진룸',cam:[0,3.4,.4,39,-.22,.82]},
-    full:{visible:all,selected:'r11_grille_upper',badge:'R11 전체 차량 · 1,017개 객체 · 17개 계통 통합',text:'2014 쉐보레 크루즈 1.4T (4,605×1,790×1,475mm)의 외장, BIW, 파워트레인, 6T40, 전·후륜 현가, 브레이크, 실내 전체를 한 화면에서 탐험합니다.',title:'2014 크루즈 1.4T 풀 모델',cam:[0,0,-15,72,-.58,.34],showBody:true},
+    full:{visible:all,selected:'r11_grille_upper',badge:'R11 전체 차량 · 2014 크루즈 1.4T Class-A 외장 · 17개 계통 통합',text:'2014 쉐보레 크루즈 1.4T (4,605×1,790×1,475mm)의 스컬프티드 외장, 듀얼포트 그릴, BIW, 파워트레인, 6T40, Watts 링크를 한 화면에서 탐험합니다.',title:'2014 크루즈 1.4T 풀 모델',cam:[0,.8,-13.5,60,-.64,.22],showBody:true},
     overview:{visible:['engine','intake','ignition','cooling','lubrication','transmission','electrical'],selected:'block',badge:'엔진룸 · 파워트레인 구성',text:'R4~R11로 누적 정밀화된 ECOTEC 1.4T 엔진과 6T40 변속기, 주변 전장·냉각 배치를 확인합니다.',title:'엔진룸 배치',cam:[-.3,.22,.2,14,-.49,.35]},
     internals:{visible:['engine','lubrication'],selected:'piston1',badge:'4행정 · 크랭크–로드–피스톤 · CVVT · 플라이휠',text:'4행정은 크랭크축 2회전입니다. 피스톤·로드·플라이휠과 캠축·CVVT 페이저가 동기 회전하며 피스톤 오일 제트를 관찰할 수 있습니다.',title:'엔진 기구학',cam:[0,.3,0,9.5,-.37,.26]},
     cooling:{visible:['engine','cooling','hvac'],selected:'waterpump',badge:'냉각계 · 19개 경로 · 워터아웃렛 · 오일쿨러',text:'서모스탯 개도를 바꾸어 주회로와 바이패스 흐름을 비교하고, 좌측 워터 아웃렛 매니폴드 연결을 확인합니다.',title:'냉각수 순환',cam:[0,.3,1,12,-.29,.34]},
@@ -469,6 +492,7 @@ function wireEvents(){
   $('#resetViewBtn').onclick=()=>setMode(state.mode);
   $('#topViewBtn').onclick=()=>{state.az=0;state.el=1.35};
   document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  document.querySelectorAll('.paint-dot').forEach(b=>b.onclick=()=>{renderer?.setPaint(b.dataset.paint);document.querySelectorAll('.paint-dot').forEach(x=>x.classList.toggle('active',x===b));});
   $('#helpBtn').onclick=()=>$('#helpDialog').showModal();$('#closeHelp').onclick=$('#okHelp').onclick=()=>$('#helpDialog').close();
   window.addEventListener('keydown',e=>{
     if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;

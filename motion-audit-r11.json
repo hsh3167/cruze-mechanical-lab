@@ -28,7 +28,7 @@
     }
   ],
   "partPoses": 33709,
-  "transformedVertices": 16744024,
+  "transformedVertices": 15639967,
   "maxAnchorErrorMM": 0.00009647025163817663,
   "toleranceMM": 0.01,
   "passed": true,
