@@ -1,0 +1,3993 @@
+{
+  "revision": "R11",
+  "created": "2026-12-29",
+  "platform": "GM Delta II (J300)",
+  "powertrain": "ECOTEC 1.4L Turbo (LUJ / LUV, 1362cc, DOHC 16V Dual-CVVT) + GM 6T40 Gen 2 (6-Speed Automatic Transaxle)",
+  "dimensions": {
+    "lengthMM": 4605,
+    "widthMM": 1790,
+    "heightMM": 1475,
+    "frontOverhangMM": 955,
+    "rearOverhangMM": 965,
+    "wheelbaseMM": 2685,
+    "frontTrackMM": 1545,
+    "rearTrackMM": 1560,
+    "tire": "205/60R16",
+    "source": "https://blog.gm-korea.co.kr/3875",
+    "image": "https://t1.daumcdn.net/cfile/tistory/2428CB3652689CD312",
+    "platform": "GM Delta II (J300)",
+    "engineCode": "ECOTEC 1.4L Turbo (LUJ / LUV, 1362cc, DOHC 16V Dual-CVVT)",
+    "transmissionCode": "GM 6T40 Gen 2 (6-Speed Automatic Transaxle)",
+    "frontSuspension": "MacPherson Strut + L-Arm + Hollow Anti-Roll Bar + Hydro-Subframe",
+    "rearSuspension": "Compound Crank Torsion Beam + Z-Link (Watts Linkage)",
+    "steeringType": "C-EPS (Column-Mounted Electric Power Steering, Rack & Pinion)",
+    "brakesType": "4-Wheel Disc (Front Ventilated Ø276mm / Rear Solid Ø268mm, 4-Ch ABS/ESC)"
+  },
+  "measuredDimensions": {
+    "lengthMM": 4604.999985165066,
+    "widthMM": 1790,
+    "heightMM": 1475.000018310547,
+    "frontOverhangMM": 954.9999639723036,
+    "rearOverhangMM": 965.0000211927626
+  },
+  "scale": {
+    "wheelbaseMM": 2685,
+    "mmPerUnit": 99.44444444444444,
+    "frontTrackMM": 1545,
+    "rearTrackMM": 1560,
+    "tire": "205/60R16",
+    "tireWidthMM": 205,
+    "tireDiameterMM": 652.4,
+    "rimDiameterMM": 406.4,
+    "reference": "https://www.chevrolet.co.kr/content/dam/chevrolet/as/kr/ko/index/owner-manuals/02-pdfs/cruze/12-technical-data.pdf"
+  },
+  "webObjects": 1017,
+  "exportMeshes": 1013,
+  "r11Added": 133,
+  "systems": 17,
+  "systemCounts": {
+    "engine": 114,
+    "intake": 25,
+    "ignition": 12,
+    "cooling": 98,
+    "lubrication": 16,
+    "electrical": 102,
+    "transmission": 25,
+    "structure": 68,
+    "suspension": 65,
+    "brakes": 49,
+    "steering": 13,
+    "exhaust": 14,
+    "fuel": 13,
+    "hvac": 67,
+    "interior": 249,
+    "body": 51,
+    "wheels": 32
+  },
+  "r11Groups": {
+    "ECOTEC 1.4T (LUJ/LUV)": 24,
+    "6T40 Gen 2 변속기": 8,
+    "Delta II 후륜 Watts 링크": 12,
+    "4륜 디스크 브레이크·ABS": 25,
+    "전륜 맥퍼슨·C-EPS 조향": 7,
+    "배기·촉매·열차폐": 9,
+    "연료·EVAP 시스템": 6,
+    "BIW 충돌 골격": 14,
+    "2014 크루즈 외장 아이덴티티": 18,
+    "전장·CAN-Bus·안전": 10
+  },
+  "systemSpecs": [
+    {
+      "id": "powertrain",
+      "name": "ECOTEC 1.4T (LUJ/LUV) 파워트레인",
+      "subsystem": "engine / intake / lubrication / cooling / ignition",
+      "summary": "Dual-CVVT 캠 페이저, OCV 솔레노이드, 전면 타이밍 케이스, 플라이휠·링기어, 피스톤 오일 제트, Garrett GT1446 바이패스/부스트 솔레노이드, 4점 유압·토크 마운트"
+    },
+    {
+      "id": "transaxle",
+      "name": "GM 6T40 Gen 2 자동변속기",
+      "subsystem": "transmission",
+      "summary": "토크컨버터 록업 클러치(TCC)·스테이터, TEHCM 전자유압 제어모듈, 입·출력 속도센서, 차동 링기어·스파이더 기어, 우측 중간 구동축·캐리어 베어링, 라디에이터 ATF 쿨러 라인"
+    },
+    {
+      "id": "rear_watts",
+      "name": "Delta II 후륜 토션빔 + Watts 링크 (Z-Link)",
+      "subsystem": "suspension",
+      "summary": "중앙 벨크랭크 피벗, 좌·우 횡방향 와츠 로드(현가 스트로크 연동), 차체 사이드 브래킷, 트레일링암 하이드로 부싱, 리어 허브 플랜지·범프스톱"
+    },
+    {
+      "id": "brakes_abs",
+      "name": "4륜 디스크 브레이크 · ABS/ESC",
+      "subsystem": "brakes / electrical",
+      "summary": "전륜 벤틸레이티드 로터 냉각 베인, 4코너 캘리퍼 캐리어·슬라이드 핀·브레이크 패드·블리더, 48치 ABS 톤링 및 홀센서 4개, 하부 브레이크 파이프 분배 클립"
+    },
+    {
+      "id": "front_steer",
+      "name": "전륜 맥퍼슨 · 서브프레임 · C-EPS 조향",
+      "subsystem": "suspension / steering",
+      "summary": "서브프레임 4점 하이드로 마운트, 스태빌라이저 D-부싱·엔드링크 볼스터드, 2단 유니버설 조인트 중간 조향축, 피니언 토크센서 하우징, C-EPS 제어기"
+    },
+    {
+      "id": "exhaust_fuel",
+      "name": "배기 · 촉매 · 열차폐 · 연료/EVAP",
+      "subsystem": "exhaust / fuel",
+      "summary": "V-밴드 클램프, 주름 플렉스 파이프, 전·후단 산소센서(HO2S 1/2), 5점 방진 행거, 촉매·머플러 엠보싱 방열판, 연료탱크 스틸 스트랩·FTP 센서·하부 연료/증발 하드라인"
+    },
+    {
+      "id": "biw_crash",
+      "name": "GM Delta II BIW 충돌 안전 골격",
+      "subsystem": "structure",
+      "summary": "전·후방 크래시 박스, 보행자 하부 임팩트 빔, 루프 크로스 보우 3열·캔트레일, 4도어 보론강 사이드 임팩트 빔(도어 연동), B필러 1500MPa 보강재, 플로어 크로스 브레이스"
+    },
+    {
+      "id": "exterior_id",
+      "name": "2014 크루즈 외장 아이덴티티 (4605×1790×1475mm)",
+      "subsystem": "body",
+      "summary": "쉐보레 듀얼포트 상·하단 허니콤 그릴·보타이 엠블럼, 안개등 베젤, 하부 에어댐, 전방 와이퍼 암·블레이드(와이퍼 연동), 4도어 외부 핸들(도어 연동), 샤크핀 안테나·트렁크 크롬 가니시·CHMSL"
+    },
+    {
+      "id": "can_safety",
+      "name": "전장 · GM-LAN CAN-Bus · 안전장치",
+      "subsystem": "electrical / interior",
+      "summary": "배터리 전류(SOC) 홀센서, 메가퓨즈 분배 블록, 발전기 오버러닝 풀리, GM-LAN CAN-Bus 백본 하니스, BCM 멀티 커넥터, 외기온도/후드 스위치, 운전석 에어백(조향 연동)·측면 충돌센서·후석 리트랙터"
+    }
+  ],
+  "servicePresets": [
+    "front",
+    "door",
+    "hvac",
+    "engine",
+    "rear_susp",
+    "exhaust_fuel"
+  ],
+  "totalVertices": 403271,
+  "totalTriangles": 518956,
+  "exportUnits": "metres",
+  "exportBytes": 17280396,
+  "exportSha256": "f07683eb8aff1ae58298c178c4945198a44b1229ce9f1de798e2c03931f717dc",
+  "connections": [
+    {
+      "id": "cvvt-cam-intake",
+      "parts": [
+        "cam_in",
+        "r11_cvvt_phaser_in"
+      ],
+      "point": [
+        2.64,
+        2.16,
+        0.42
+      ],
+      "kind": "camshaft nose coaxial mount",
+      "toleranceMM": 25,
+      "worstMM": 19.89,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "cam_in",
+          "errorMM": 19.89
+        },
+        {
+          "id": "r11_cvvt_phaser_in",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "cvvt-cam-exhaust",
+      "parts": [
+        "cam_ex",
+        "r11_cvvt_phaser_ex"
+      ],
+      "point": [
+        2.64,
+        2.16,
+        -0.42
+      ],
+      "kind": "camshaft nose coaxial mount",
+      "toleranceMM": 25,
+      "worstMM": 19.89,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "cam_ex",
+          "errorMM": 19.89
+        },
+        {
+          "id": "r11_cvvt_phaser_ex",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "flexplate-crank",
+      "parts": [
+        "crank",
+        "r11_flywheel_flexplate"
+      ],
+      "point": [
+        -2.32,
+        -0.86,
+        0
+      ],
+      "kind": "crankshaft rear flange bolt circle",
+      "toleranceMM": 15,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "crank",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_flywheel_flexplate",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "flexplate-starter",
+      "parts": [
+        "r11_flywheel_flexplate",
+        "r9_starter"
+      ],
+      "point": [
+        -2.24,
+        -0.65,
+        -1.08
+      ],
+      "kind": "ring gear to starter pinion mesh envelope",
+      "toleranceMM": 35,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "r11_flywheel_flexplate",
+          "errorMM": 0
+        },
+        {
+          "id": "r9_starter",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "watts-center-pivot",
+      "parts": [
+        "rear_torsion_beam",
+        "r11_watts_pivot_bracket",
+        "r11_watts_bellcrank"
+      ],
+      "point": [
+        0,
+        -2.15,
+        -25.62
+      ],
+      "kind": "torsion beam Watts center fulcrum",
+      "toleranceMM": 25,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "rear_torsion_beam",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_watts_pivot_bracket",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_watts_bellcrank",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "watts-left-joint",
+      "parts": [
+        "r11_watts_bellcrank",
+        "r11_watts_link_L"
+      ],
+      "point": [
+        0,
+        -1.65,
+        -25.72
+      ],
+      "kind": "Watts bellcrank upper eye joint",
+      "toleranceMM": 10,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "r11_watts_bellcrank",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_watts_link_L",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "watts-right-joint",
+      "parts": [
+        "r11_watts_bellcrank",
+        "r11_watts_link_R"
+      ],
+      "point": [
+        0,
+        -2.65,
+        -25.72
+      ],
+      "kind": "Watts bellcrank lower eye joint",
+      "toleranceMM": 10,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "r11_watts_bellcrank",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_watts_link_R",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "rear-hub-disc-RL",
+      "parts": [
+        "brake_disc_RL",
+        "r11_hub_RL",
+        "r11_disc_hat_RL"
+      ],
+      "point": [
+        -7.02,
+        -2.1,
+        -27
+      ],
+      "kind": "rear rotor hat to hub flange face",
+      "toleranceMM": 15,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "brake_disc_RL",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_hub_RL",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_disc_hat_RL",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "rear-hub-disc-RR",
+      "parts": [
+        "brake_disc_RR",
+        "r11_hub_RR",
+        "r11_disc_hat_RR"
+      ],
+      "point": [
+        7.02,
+        -2.1,
+        -27
+      ],
+      "kind": "rear rotor hat to hub flange face",
+      "toleranceMM": 15,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "brake_disc_RR",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_hub_RR",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_disc_hat_RR",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "steering-ishaft-rack",
+      "parts": [
+        "steering_rack",
+        "r11_steering_pinion",
+        "r11_steering_ishaft"
+      ],
+      "point": [
+        3.15,
+        -1.4,
+        -2.2
+      ],
+      "kind": "intermediate shaft lower U-joint to rack pinion",
+      "toleranceMM": 25,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "steering_rack",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_steering_pinion",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_steering_ishaft",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "crashbox-front-L",
+      "parts": [
+        "front_crashrail_L",
+        "r11_crashbox_FL",
+        "front_bumper_beam"
+      ],
+      "point": [
+        -5.7,
+        -1.05,
+        6.8
+      ],
+      "kind": "front bumper crash energy path L",
+      "toleranceMM": 55,
+      "worstMM": 46.74,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "front_crashrail_L",
+          "errorMM": 46.74
+        },
+        {
+          "id": "r11_crashbox_FL",
+          "errorMM": 0
+        },
+        {
+          "id": "front_bumper_beam",
+          "errorMM": 24.86
+        }
+      ]
+    },
+    {
+      "id": "crashbox-front-R",
+      "parts": [
+        "front_crashrail_R",
+        "r11_crashbox_FR",
+        "front_bumper_beam"
+      ],
+      "point": [
+        5.7,
+        -1.05,
+        6.8
+      ],
+      "kind": "front bumper crash energy path R",
+      "toleranceMM": 55,
+      "worstMM": 46.74,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "front_crashrail_R",
+          "errorMM": 46.74
+        },
+        {
+          "id": "r11_crashbox_FR",
+          "errorMM": 0
+        },
+        {
+          "id": "front_bumper_beam",
+          "errorMM": 24.86
+        }
+      ]
+    },
+    {
+      "id": "exhaust-vband-turbo",
+      "parts": [
+        "turbo",
+        "downpipe",
+        "r11_exhaust_vband"
+      ],
+      "point": [
+        -0.72,
+        0.44,
+        -1.96
+      ],
+      "kind": "turbine outlet V-band seal",
+      "toleranceMM": 35,
+      "worstMM": 0,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "turbo",
+          "errorMM": 0
+        },
+        {
+          "id": "downpipe",
+          "errorMM": 0
+        },
+        {
+          "id": "r11_exhaust_vband",
+          "errorMM": 0
+        }
+      ]
+    },
+    {
+      "id": "fuel-lockring-pump",
+      "parts": [
+        "fuel_pump",
+        "fuel_tank",
+        "r11_fuel_lockring"
+      ],
+      "point": [
+        -2,
+        -1.62,
+        -22
+      ],
+      "kind": "in-tank fuel module top flange",
+      "toleranceMM": 25,
+      "worstMM": 2.98,
+      "passed": true,
+      "clearances": [
+        {
+          "id": "fuel_pump",
+          "errorMM": 0
+        },
+        {
+          "id": "fuel_tank",
+          "errorMM": 2.98
+        },
+        {
+          "id": "r11_fuel_lockring",
+          "errorMM": 0
+        }
+      ]
+    }
+  ],
+  "connectionsPassed": true,
+  "r11Bom": [
+    {
+      "id": "r11_cvvt_phaser_in",
+      "name": "흡기 CVVT 캠 페이저 (유압 가변밸브)",
+      "system": "engine",
+      "systemLabel": "엔진·동력기구",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "소결 합금강 + 알루미늄 로터 하우징",
+      "oemRef": "GM 55568386 (LUJ/LUV Intake Camshaft Phaser 참고)",
+      "fastening": "센터 토크투일드(TTY) 볼트 체결",
+      "matingParts": [
+        "cam_in",
+        "intake_sprocket",
+        "r11_ocv_intake"
+      ],
+      "sizeMM": [
+        23.9,
+        77.6,
+        77.6
+      ],
+      "centerMM": [
+        273.5,
+        214.8,
+        41.8
+      ],
+      "triangles": 228
+    },
+    {
+      "id": "r11_cvvt_phaser_ex",
+      "name": "배기 CVVT 캠 페이저 (유압 가변밸브)",
+      "system": "engine",
+      "systemLabel": "엔진·동력기구",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "소결 합금강 + 알루미늄 로터 하우징",
+      "oemRef": "GM 55567048 (LUJ/LUV Exhaust Camshaft Phaser 참고)",
+      "fastening": "센터 TTY 볼트 체결",
+      "matingParts": [
+        "cam_ex",
+        "exhaust_sprocket",
+        "r11_ocv_exhaust"
+      ],
+      "sizeMM": [
+        23.9,
+        77.6,
+        77.6
+      ],
+      "centerMM": [
+        273.5,
+        214.8,
+        -41.8
+      ],
+      "triangles": 228
+    },
+    {
+      "id": "r11_ocv_intake",
+      "name": "흡기 CVVT 오일 컨트롤 밸브 (OCV)",
+      "system": "lubrication",
+      "systemLabel": "윤활",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "양극산화 알루미늄 스풀 + PA66 커넥터",
+      "oemRef": "GM 55562223 (VVT Solenoid Actuator 참고)",
+      "fastening": "M6 플랜지 볼트 1개 + O-링 실링",
+      "matingParts": [
+        "head",
+        "r11_cvvt_phaser_in"
+      ],
+      "sizeMM": [
+        31.3,
+        21.9,
+        52.7
+      ],
+      "centerMM": [
+        244.4,
+        192.9,
+        86
+      ],
+      "triangles": 140
+    },
+    {
+      "id": "r11_ocv_exhaust",
+      "name": "배기 CVVT 오일 컨트롤 밸브 (OCV)",
+      "system": "lubrication",
+      "systemLabel": "윤활",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "양극산화 알루미늄 스풀 + PA66 커넥터",
+      "oemRef": "GM 55562223 (VVT Solenoid Actuator 참고)",
+      "fastening": "M6 플랜지 볼트 1개 + O-링 실링",
+      "matingParts": [
+        "head",
+        "r11_cvvt_phaser_ex"
+      ],
+      "sizeMM": [
+        31.3,
+        21.9,
+        52.7
+      ],
+      "centerMM": [
+        244.4,
+        192.9,
+        -86
+      ],
+      "triangles": 140
+    },
+    {
+      "id": "r11_timing_cover",
+      "name": "전면 알루미늄 타이밍 체인 케이스",
+      "system": "engine",
+      "systemLabel": "엔진·동력기구",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "AlSi9Cu3 다이캐스트 알루미늄",
+      "oemRef": "GM 25199424 (Front Timing Chain Cover 참고)",
+      "fastening": "M6/M8 둘레 플랜지 볼트 15개 + 다층 스틸 가스켓",
+      "matingParts": [
+        "block",
+        "head",
+        "oilpan",
+        "crankpulley",
+        "oilpump"
+      ],
+      "sizeMM": [
+        23.8,
+        372.9,
+        190.9
+      ],
+      "centerMM": [
+        289.3,
+        61.2,
+        0
+      ],
+      "triangles": 956
+    },
+    {
+      "id": "r11_flywheel_flexplate",
+      "name": "플라이휠 · 드라이브 플레이트 & 스타터 링기어",
+      "system": "engine",
+      "systemLabel": "엔진·동력기구",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "S45C 고주파 열처리 탄소강",
+      "oemRef": "GM 55565003 (Automatic Transmission Flexplate 참고)",
+      "fastening": "크랭크 플랜지 볼트 6개 + 컨버터 러그 볼트 3개",
+      "matingParts": [
+        "crank",
+        "converter",
+        "r9_starter"
+      ],
+      "sizeMM": [
+        18.4,
+        228.5,
+        228.5
+      ],
+      "centerMM": [
+        -231,
+        -85.5,
+        0
+      ],
+      "triangles": 1056
+    },
+    {
+      "id": "r11_rear_main_seal",
+      "name": "크랭크축 리어 메인 오일 씰 리테이너",
+      "system": "lubrication",
+      "systemLabel": "윤활",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "ADC12 알루미늄 + PTFE 리버스 헬릭스 립",
+      "oemRef": "GM 55574777 (Rear Crankshaft Oil Seal 참고)",
+      "fastening": "M6 볼트 6개 체결",
+      "matingParts": [
+        "block",
+        "crank",
+        "r11_flywheel_flexplate"
+      ],
+      "sizeMM": [
+        13.9,
+        107.4,
+        111.4
+      ],
+      "centerMM": [
+        -224.7,
+        -85.5,
+        0
+      ],
+      "triangles": 716
+    },
+    {
+      "id": "r11_piston_oil_jets",
+      "name": "피스톤 냉각 오일 제트 노즐 (4기통)",
+      "system": "lubrication",
+      "systemLabel": "윤활",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "황동 밸브 바디 + 스틸 분사 노즐",
+      "oemRef": "GM 55564441 (Piston Cooling Oil Jet 참고)",
+      "fastening": "메인 오일 갤러리 밴조 볼트 체결",
+      "matingParts": [
+        "block",
+        "oilgalleries",
+        "piston1",
+        "piston2",
+        "piston3",
+        "piston4"
+      ],
+      "sizeMM": [
+        314.2,
+        37.7,
+        40.2
+      ],
+      "centerMM": [
+        0,
+        -28.9,
+        31.6
+      ],
+      "triangles": 208
+    },
+    {
+      "id": "r11_oil_cooler_housing",
+      "name": "오일 쿨러 · 필터 어댑터 하우징",
+      "system": "lubrication",
+      "systemLabel": "윤활",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "AlSi12Cu1 다이캐스트 알루미늄 + PA66 필터 캡",
+      "oemRef": "GM 55566784 (Oil Filter & Cooler Housing Assembly 참고)",
+      "fastening": "M8 볼트 4개 + 형상 고무 가스켓",
+      "matingParts": [
+        "block",
+        "oilfilter",
+        "oilcooler_plate_0"
+      ],
+      "sizeMM": [
+        67.1,
+        93.5,
+        61.7
+      ],
+      "centerMM": [
+        265.3,
+        9,
+        136.2
+      ],
+      "triangles": 228
+    },
+    {
+      "id": "r11_turbo_bpv",
+      "name": "터보 컴프레서 바이패스 밸브 (BPV)",
+      "system": "intake",
+      "systemLabel": "흡기·터보",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "PA66-GF30 + 플루오로실리콘 다이어프램",
+      "oemRef": "Garrett GT1446 / GM 55574902 (Recirculation Valve 참고)",
+      "fastening": "M5 소켓 볼트 3개 체결",
+      "matingParts": [
+        "turbo",
+        "r11_boost_solenoid"
+      ],
+      "sizeMM": [
+        48.4,
+        50.2,
+        39.8
+      ],
+      "centerMM": [
+        -99.8,
+        78.8,
+        -250.6
+      ],
+      "triangles": 132
+    },
+    {
+      "id": "r11_boost_solenoid",
+      "name": "터보 부스트 압력 제어 솔레노이드 (BCS)",
+      "system": "intake",
+      "systemLabel": "흡기·터보",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "PBT-GF30 전자밸브 + 실리콘 진공호스",
+      "oemRef": "GM 55574902 / 55587751 (Turbo Boost Control Solenoid 참고)",
+      "fastening": "브래킷 볼트 체결 + 3포트 진공호스",
+      "matingParts": [
+        "wastegate",
+        "r11_turbo_bpv",
+        "turbo"
+      ],
+      "sizeMM": [
+        59.7,
+        50.9,
+        29.5
+      ],
+      "centerMM": [
+        -132.3,
+        114.8,
+        -232.9
+      ],
+      "triangles": 132
+    },
+    {
+      "id": "r11_wastegate_rod",
+      "name": "웨이스트게이트 액추에이터 링크 로드",
+      "system": "intake",
+      "systemLabel": "흡기·터보",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "SUS304 스테인리스강",
+      "oemRef": "Garrett GT1446 Integrated Manifold Actuator Linkage",
+      "fastening": "클레비스 핀 + E-클립 체결",
+      "matingParts": [
+        "wastegate",
+        "turbo"
+      ],
+      "sizeMM": [
+        90.2,
+        39.3,
+        44.2
+      ],
+      "centerMM": [
+        -91.1,
+        65.4,
+        -214
+      ],
+      "triangles": 152
+    },
+    {
+      "id": "r11_intercooler_tanks",
+      "name": "인터쿨러 좌·우 엔드탱크 & 마운트",
+      "system": "intake",
+      "systemLabel": "흡기·터보",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "PA66-GF30 내열 복합수지 + 알루미늄 크림프 탭",
+      "oemRef": "GM 13311080 (Charge Air Cooler End Tanks 참고)",
+      "fastening": "하부 서포트 고무 그로밋 안착",
+      "matingParts": [
+        "intercooler",
+        "boostpipe",
+        "r11_charge_couplers"
+      ],
+      "sizeMM": [
+        371.9,
+        69.6,
+        35.8
+      ],
+      "centerMM": [
+        0,
+        -56.7,
+        250.6
+      ],
+      "triangles": 192
+    },
+    {
+      "id": "r11_charge_couplers",
+      "name": "차지 파이프 실리콘 커플러 · T-볼트 클램프",
+      "system": "intake",
+      "systemLabel": "흡기·터보",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "4겹 아라미드 보강 실리콘 + SUS304 클램프",
+      "oemRef": "GM 13265280 / 13265281 (Charge Air Duct Hose 참고)",
+      "fastening": "스테인리스 웜/T-볼트 클램프 체결",
+      "matingParts": [
+        "boostpipe",
+        "intercooler",
+        "r9_throttle",
+        "r11_intercooler_tanks"
+      ],
+      "sizeMM": [
+        409.7,
+        223.1,
+        463.1
+      ],
+      "centerMM": [
+        0,
+        37.3,
+        43.6
+      ],
+      "triangles": 4416
+    },
+    {
+      "id": "r11_maf_sensor",
+      "name": "공기유량 센서 (MAF / IAT 통합형)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "PBT-GF30 하우징 + 백금 박막 센서 소자",
+      "oemRef": "GM 13301682 (Mass Air Flow Sensor 참고)",
+      "fastening": "T20 톡스 스크류 2개 + O-링 실링",
+      "matingParts": [
+        "airbox",
+        "bay_turbo_inlet"
+      ],
+      "sizeMM": [
+        48.7,
+        56.7,
+        27.8
+      ],
+      "centerMM": [
+        -296.8,
+        113.9,
+        -144.2
+      ],
+      "triangles": 104
+    },
+    {
+      "id": "r11_boost_map_sensor",
+      "name": "과급 압력·온도 센서 (T-MAP)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "PA66-GF30 + 실리콘 압전 다이어프램",
+      "oemRef": "GM 55567257 (Turbo Boost Pressure Sensor 참고)",
+      "fastening": "M6 볼트 1개 + 4핀 방수 커넥터",
+      "matingParts": [
+        "boostpipe",
+        "r9_throttle"
+      ],
+      "sizeMM": [
+        23.9,
+        31.8,
+        27.8
+      ],
+      "centerMM": [
+        147.2,
+        116.4,
+        187
+      ],
+      "triangles": 60
+    },
+    {
+      "id": "r11_intake_runners",
+      "name": "흡기 매니폴드 플레넘 리브 · PCV 체크밸브 포트",
+      "system": "intake",
+      "systemLabel": "흡기·터보",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "PA6-GF35 진동융착 복합수지",
+      "oemRef": "GM 25200449 (Intake Manifold w/ Integrated PCV Valve 참고)",
+      "fastening": "M6 스터드 너트 7개 + 실리콘 포트 실링",
+      "matingParts": [
+        "intake",
+        "head",
+        "r9_throttle",
+        "r9_pcv_diaphragm"
+      ],
+      "sizeMM": [
+        326.2,
+        39.1,
+        66.9
+      ],
+      "centerMM": [
+        0,
+        135.6,
+        116
+      ],
+      "triangles": 448
+    },
+    {
+      "id": "r11_fuel_rail_dampener",
+      "name": "연료 레일 맥동 댐퍼 · 테스트 포트 & 인젝터 클립",
+      "system": "ignition",
+      "systemLabel": "점화·분사",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "SUS304 스테인리스 + 황동 슈레이더 밸브",
+      "oemRef": "GM 55568265 (Fuel Rail & Pressure Test Assembly 참고)",
+      "fastening": "M8 브래킷 볼트 2개 + 스냅 클립",
+      "matingParts": [
+        "fuelrail",
+        "injector1",
+        "injector2",
+        "injector3",
+        "injector4"
+      ],
+      "sizeMM": [
+        448.5,
+        25.5,
+        33.8
+      ],
+      "centerMM": [
+        -1.5,
+        149.2,
+        171
+      ],
+      "triangles": 168
+    },
+    {
+      "id": "r11_coil_bolts",
+      "name": "점화 코일 팩 볼트 · 실리콘 스파크 부츠 (4기통)",
+      "system": "ignition",
+      "systemLabel": "점화·분사",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "내열 VMQ 실리콘 + 아연도금 스틸 볼트",
+      "oemRef": "GM 55579072 (Ignition Coil Pack Boots & Bolts 참고)",
+      "fastening": "M6 톡스 볼트 2개 체결",
+      "matingParts": [
+        "coilmodule",
+        "sparkplug1",
+        "sparkplug2",
+        "sparkplug3",
+        "sparkplug4",
+        "valvecover"
+      ],
+      "sizeMM": [
+        395.6,
+        106,
+        23.9
+      ],
+      "centerMM": [
+        0,
+        246.9,
+        0
+      ],
+      "triangles": 320
+    },
+    {
+      "id": "r11_coolant_outlet_housing",
+      "name": "실린더 헤드 냉각수 출구 매니폴드 (워터 아웃렛)",
+      "system": "cooling",
+      "systemLabel": "냉각",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "PPS-GF40 내냉각수 엔지니어링 플라스틱",
+      "oemRef": "GM 25193922 (Engine Coolant Water Outlet 참고)",
+      "fastening": "M6 E-톡스 볼트 3개 + O-링 실링",
+      "matingParts": [
+        "head",
+        "water_outlet",
+        "heater_hose"
+      ],
+      "sizeMM": [
+        57.7,
+        53.7,
+        47.7
+      ],
+      "centerMM": [
+        -252.6,
+        126.3,
+        33.8
+      ],
+      "triangles": 268
+    },
+    {
+      "id": "r11_mount_rh_hydro",
+      "name": "우측 유압 엔진 마운트 · 알루미늄 브래킷",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "AlSi9Cu3 브래킷 + 천연고무 유압 감쇠 챔버",
+      "oemRef": "GM 13347455 (Right Hydraulic Engine Mount 참고)",
+      "fastening": "M10/M12 플랜지 볼트 6개 체결",
+      "matingParts": [
+        "block",
+        "rail_R",
+        "bay_apron_R"
+      ],
+      "sizeMM": [
+        267.5,
+        61.7,
+        87.5
+      ],
+      "centerMM": [
+        419.2,
+        58.7,
+        8
+      ],
+      "triangles": 216
+    },
+    {
+      "id": "r11_mount_lh_trans",
+      "name": "좌측 자동변속기 상부 마운트 · 크래들",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "구상흑연주철(FCD450) + 천연고무 절연체",
+      "oemRef": "GM 13248550 (Left Transaxle Mount 참고)",
+      "fastening": "M12 볼트 4개 체결",
+      "matingParts": [
+        "gearbox",
+        "rail_L",
+        "bay_apron_L"
+      ],
+      "sizeMM": [
+        172,
+        51.7,
+        81.5
+      ],
+      "centerMM": [
+        -487.8,
+        23.9,
+        5
+      ],
+      "triangles": 208
+    },
+    {
+      "id": "r11_mount_front_torque",
+      "name": "전방 하부 토크 스트럿 (롤 리스트릭터)",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "단조 알루미늄 암 + NR/EPDM 이중 경도 부싱",
+      "oemRef": "GM 13248630 (Front Lower Torque Strut 참고)",
+      "fastening": "M12 관통 볼트 2개 체결",
+      "matingParts": [
+        "block",
+        "oilpan",
+        "front_subframe"
+      ],
+      "sizeMM": [
+        33.8,
+        108,
+        61.7
+      ],
+      "centerMM": [
+        -34.8,
+        -214.5,
+        51.7
+      ],
+      "triangles": 164
+    },
+    {
+      "id": "r11_mount_rear_torque",
+      "name": "후방 하부 토크 스트럿 (도그본 마운트)",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "ECOTEC 1.4T (LUJ/LUV)",
+      "materialSpec": "다이캐스트 알루미늄 + 고경도 고무 부싱",
+      "oemRef": "GM 13248554 (Rear Lower Torque Strut 참고)",
+      "fastening": "M12 관통 볼트 2개 체결",
+      "matingParts": [
+        "gearbox",
+        "front_subframe"
+      ],
+      "sizeMM": [
+        35.8,
+        139.9,
+        173
+      ],
+      "centerMM": [
+        -253.6,
+        -200.6,
+        -167.1
+      ],
+      "triangles": 208
+    },
+    {
+      "id": "r11_tcc_clutch",
+      "name": "토크컨버터 록업 클러치 (TCC) & 댐퍼 스프링",
+      "system": "transmission",
+      "systemLabel": "변속기",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "마찰 페이퍼 라이닝 + 스프링강 댐퍼",
+      "oemRef": "GM 6T40 Gen 2 Torque Converter Clutch",
+      "fastening": "스플라인 결합 · 유압 피스톤 작동",
+      "matingParts": [
+        "converter",
+        "r11_flywheel_flexplate"
+      ],
+      "sizeMM": [
+        13.9,
+        117.3,
+        117.3
+      ],
+      "centerMM": [
+        -239.7,
+        -77.6,
+        0
+      ],
+      "triangles": 848
+    },
+    {
+      "id": "r11_tcc_stator",
+      "name": "토크컨버터 스테이터 휠 · 원웨이 클러치",
+      "system": "transmission",
+      "systemLabel": "변속기",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "AlSi12 주조 알루미늄 + 경화강 롤러 원웨이 클러치",
+      "oemRef": "GM 6T40 Stator & One-Way Clutch Assembly",
+      "fastening": "스테이터 샤프트 스플라인 결합",
+      "matingParts": [
+        "converter",
+        "r11_tcc_clutch"
+      ],
+      "sizeMM": [
+        13.9,
+        70.1,
+        74.9
+      ],
+      "centerMM": [
+        -244.6,
+        -77.6,
+        0
+      ],
+      "triangles": 248
+    },
+    {
+      "id": "r11_tehcm_module",
+      "name": "6T40 TEHCM 전자유압 통합 제어모듈",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "세라믹 하이브리드 기판 + 내ATF PPS 케이스",
+      "oemRef": "GM 24265992 (6T40 Gen 2 TEHCM 참고)",
+      "fastening": "밸브바디 볼트 체결 + 케이스 관통 벌크헤드 커넥터",
+      "matingParts": [
+        "r9_valvebody",
+        "r9_trans_solenoids",
+        "gearbox"
+      ],
+      "sizeMM": [
+        137.2,
+        43.8,
+        37.8
+      ],
+      "centerMM": [
+        -328.2,
+        -41.8,
+        73.6
+      ],
+      "triangles": 184
+    },
+    {
+      "id": "r11_trans_speed_sensors",
+      "name": "변속기 입력·출력 축 속도 센서 (ISS / OSS)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "PA66-GF30 + 자기저항(GMR) 소자",
+      "oemRef": "GM 24259852 / 24259853 (ISS & OSS 참고)",
+      "fastening": "M6 볼트 + O-링 실링",
+      "matingParts": [
+        "gearbox",
+        "r11_tehcm_module"
+      ],
+      "sizeMM": [
+        82.5,
+        57.2,
+        38.8
+      ],
+      "centerMM": [
+        -321.7,
+        -5,
+        -77.1
+      ],
+      "triangles": 136
+    },
+    {
+      "id": "r11_diff_ring_gear",
+      "name": "차동기어 최종감속 헬리컬 링기어 · 피니언",
+      "system": "transmission",
+      "systemLabel": "변속기",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "SCM420 침탄 열처리 합금강",
+      "oemRef": "GM 6T40 Final Drive Differential Carrier",
+      "fastening": "링기어 고장력 볼트 체결",
+      "matingParts": [
+        "diff",
+        "halfshaft_FL",
+        "halfshaft_FR",
+        "r11_intermediate_shaft"
+      ],
+      "sizeMM": [
+        53.7,
+        129.7,
+        129.7
+      ],
+      "centerMM": [
+        -310.3,
+        -77.6,
+        0
+      ],
+      "triangles": 720
+    },
+    {
+      "id": "r11_intermediate_shaft",
+      "name": "우측 등속 중간 구동축 · 캐리어 베어링",
+      "system": "transmission",
+      "systemLabel": "변속기",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "40Cr 단조 합금강 + 밀봉 깊은홈 볼베어링",
+      "oemRef": "GM 13228208 (RH Intermediate Drive Shaft 참고)",
+      "fastening": "엔진 블록 브래킷 M10 볼트 2개 체결",
+      "matingParts": [
+        "diff",
+        "halfshaft_FR",
+        "block"
+      ],
+      "sizeMM": [
+        576.9,
+        82.1,
+        51.7
+      ],
+      "centerMM": [
+        24.9,
+        -182.7,
+        -19.9
+      ],
+      "triangles": 296
+    },
+    {
+      "id": "r11_toc_lines",
+      "name": "변속기 오일 쿨러 (TOC) 공급·귀환 배관",
+      "system": "transmission",
+      "systemLabel": "변속기",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "아연-니켈 도금 스틸 파이프 + 내유 AEM 호스",
+      "oemRef": "GM 95919138 (Transmission Oil Cooler Pipes 참고)",
+      "fastening": "Jiffy-tite 퀵커넥트 클립 체결",
+      "matingParts": [
+        "gearbox",
+        "radiator",
+        "bay_radiator_tanks"
+      ],
+      "sizeMM": [
+        117.9,
+        48.5,
+        245.1
+      ],
+      "centerMM": [
+        -268.9,
+        -32.3,
+        205.6
+      ],
+      "triangles": 192
+    },
+    {
+      "id": "r11_trans_breather",
+      "name": "변속기 상부 브리더 캡 · ATF 주입 플러그",
+      "system": "transmission",
+      "systemLabel": "변속기",
+      "group": "6T40 Gen 2 변속기",
+      "materialSpec": "PA66 내유 플라스틱 + 알루미늄 플러그",
+      "oemRef": "GM 24242388 (Transaxle Vent & Fill Plug 참고)",
+      "fastening": "나사산 체결 + O-링",
+      "matingParts": [
+        "gearbox"
+      ],
+      "sizeMM": [
+        78.1,
+        24.9,
+        65.1
+      ],
+      "centerMM": [
+        -310,
+        55.2,
+        -6.7
+      ],
+      "triangles": 176
+    },
+    {
+      "id": "r11_watts_pivot_bracket",
+      "name": "와츠 링크 중앙 피벗 보강 브래킷",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "SAPH440 고장력 열연강판",
+      "oemRef": "GM Delta II Z-Link Center Pivot Housing",
+      "fastening": "토션빔 CO2 용접 + 중앙 M14 피벗 볼트",
+      "matingParts": [
+        "rear_torsion_beam",
+        "r11_watts_bellcrank"
+      ],
+      "sizeMM": [
+        61.7,
+        47.7,
+        41.8
+      ],
+      "centerMM": [
+        0,
+        -213.8,
+        -2540.8
+      ],
+      "triangles": 84
+    },
+    {
+      "id": "r11_watts_bellcrank",
+      "name": "와츠 링크 중앙 벨크랭크 (Z-Link 시소 암)",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "구상흑연주철(FCD500) 단조 시소 암",
+      "oemRef": "GM 13281800 (Rear Watts Link Bellcrank 참고)",
+      "fastening": "중앙 피벗 볼트 + 양단 볼조인트 체결",
+      "matingParts": [
+        "r11_watts_pivot_bracket",
+        "r11_watts_link_L",
+        "r11_watts_link_R"
+      ],
+      "sizeMM": [
+        35.8,
+        125.3,
+        21.9
+      ],
+      "centerMM": [
+        0,
+        -213.8,
+        -2557.7
+      ],
+      "triangles": 220
+    },
+    {
+      "id": "r11_watts_link_L",
+      "name": "와츠 링크 좌측 횡방향 로드 (Z-Link Left)",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "STKM13A 인발 강관 + 고무 부싱 아이",
+      "oemRef": "GM 13281798 (Watts Link Lateral Rod L 참고)",
+      "fastening": "양단 M12 관통 볼트 체결",
+      "matingParts": [
+        "r11_watts_bellcrank",
+        "r11_watts_chassis_mount_L"
+      ],
+      "sizeMM": [
+        639.4,
+        27.8,
+        17.9
+      ],
+      "centerMM": [
+        -305.8,
+        -164.1,
+        -2557.7
+      ],
+      "triangles": 224
+    },
+    {
+      "id": "r11_watts_link_R",
+      "name": "와츠 링크 우측 횡방향 로드 (Z-Link Right)",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "STKM13A 인발 강관 + 고무 부싱 아이",
+      "oemRef": "GM 13281799 (Watts Link Lateral Rod R 참고)",
+      "fastening": "양단 M12 관통 볼트 체결",
+      "matingParts": [
+        "r11_watts_bellcrank",
+        "r11_watts_chassis_mount_R"
+      ],
+      "sizeMM": [
+        639.4,
+        27.8,
+        17.9
+      ],
+      "centerMM": [
+        305.8,
+        -263.5,
+        -2557.7
+      ],
+      "triangles": 224
+    },
+    {
+      "id": "r11_watts_chassis_mount_L",
+      "name": "와츠 링크 차체 사이드 브래킷 L",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "SAPH440 3.2mm 프레스 강판",
+      "oemRef": "GM Delta II Watts Link Body Side Bracket",
+      "fastening": "M12 차체 레일 볼트 3개 체결",
+      "matingParts": [
+        "rail_L",
+        "r11_watts_link_L"
+      ],
+      "sizeMM": [
+        81.5,
+        63.6,
+        52.7
+      ],
+      "centerMM": [
+        -592.7,
+        -175,
+        -2560.2
+      ],
+      "triangles": 72
+    },
+    {
+      "id": "r11_rear_beam_bushing_RL",
+      "name": "후륜 트레일링암 전단 하이드로 부싱 RL",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "천연고무(NR) + 알루미늄 외통 + 스틸 브래킷",
+      "oemRef": "GM 13267215 (Rear Axle Trailing Arm Bushing 참고)",
+      "fastening": "M14 관통 볼트 + 브래킷 M10 볼트 3개",
+      "matingParts": [
+        "trailingarm_RL",
+        "rail_L"
+      ],
+      "sizeMM": [
+        85.5,
+        81.5,
+        67.6
+      ],
+      "centerMM": [
+        -661.3,
+        -196.9,
+        -2207.7
+      ],
+      "triangles": 172
+    },
+    {
+      "id": "r11_hub_RL",
+      "name": "후륜 휠 베어링 허브 플랜지 RL",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "S53C 고주파 열처리 단조 베어링강",
+      "oemRef": "GM 13502872 (Rear Wheel Hub & Bearing Assembly 참고)",
+      "fastening": "스핀들 플랜지 M10 볼트 4개 체결",
+      "matingParts": [
+        "wheelbearing_RL",
+        "brake_disc_RL",
+        "hub_RL"
+      ],
+      "sizeMM": [
+        71.6,
+        111.4,
+        111.4
+      ],
+      "centerMM": [
+        -722,
+        -208.8,
+        -2685
+      ],
+      "triangles": 456
+    },
+    {
+      "id": "r11_rear_bumpstop_RL",
+      "name": "후륜 쇽업소버 범프스톱 · 더스트 커버 RL",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "MCU 발포 폴리우레탄 + PP 더스트 쉴드",
+      "oemRef": "GM 13252362 (Rear Shock Jounce Bumper 참고)",
+      "fastening": "피스톤 로드 압입 삽입",
+      "matingParts": [
+        "rearshock_RL",
+        "r8_rear_mount_RL"
+      ],
+      "sizeMM": [
+        47.7,
+        119.3,
+        47.7
+      ],
+      "centerMM": [
+        -604.6,
+        75.6,
+        -2667.1
+      ],
+      "triangles": 160
+    },
+    {
+      "id": "r11_watts_chassis_mount_R",
+      "name": "와츠 링크 차체 사이드 브래킷 R",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "SAPH440 3.2mm 프레스 강판",
+      "oemRef": "GM Delta II Watts Link Body Side Bracket",
+      "fastening": "M12 차체 레일 볼트 3개 체결",
+      "matingParts": [
+        "rail_R",
+        "r11_watts_link_R"
+      ],
+      "sizeMM": [
+        81.5,
+        103.4,
+        52.7
+      ],
+      "centerMM": [
+        592.7,
+        -232.7,
+        -2560.2
+      ],
+      "triangles": 72
+    },
+    {
+      "id": "r11_rear_beam_bushing_RR",
+      "name": "후륜 트레일링암 전단 하이드로 부싱 RR",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "천연고무(NR) + 알루미늄 외통 + 스틸 브래킷",
+      "oemRef": "GM 13267215 (Rear Axle Trailing Arm Bushing 참고)",
+      "fastening": "M14 관통 볼트 + 브래킷 M10 볼트 3개",
+      "matingParts": [
+        "trailingarm_RR",
+        "rail_R"
+      ],
+      "sizeMM": [
+        85.5,
+        81.5,
+        67.6
+      ],
+      "centerMM": [
+        661.3,
+        -196.9,
+        -2207.7
+      ],
+      "triangles": 172
+    },
+    {
+      "id": "r11_hub_RR",
+      "name": "후륜 휠 베어링 허브 플랜지 RR",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "S53C 고주파 열처리 단조 베어링강",
+      "oemRef": "GM 13502872 (Rear Wheel Hub & Bearing Assembly 참고)",
+      "fastening": "스핀들 플랜지 M10 볼트 4개 체결",
+      "matingParts": [
+        "wheelbearing_RR",
+        "brake_disc_RR",
+        "hub_RR"
+      ],
+      "sizeMM": [
+        71.6,
+        111.4,
+        111.4
+      ],
+      "centerMM": [
+        722,
+        -208.8,
+        -2685
+      ],
+      "triangles": 456
+    },
+    {
+      "id": "r11_rear_bumpstop_RR",
+      "name": "후륜 쇽업소버 범프스톱 · 더스트 커버 RR",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "Delta II 후륜 Watts 링크",
+      "materialSpec": "MCU 발포 폴리우레탄 + PP 더스트 쉴드",
+      "oemRef": "GM 13252362 (Rear Shock Jounce Bumper 참고)",
+      "fastening": "피스톤 로드 압입 삽입",
+      "matingParts": [
+        "rearshock_RR",
+        "r8_rear_mount_RR"
+      ],
+      "sizeMM": [
+        47.7,
+        119.3,
+        47.7
+      ],
+      "centerMM": [
+        604.6,
+        75.6,
+        -2667.1
+      ],
+      "triangles": 160
+    },
+    {
+      "id": "r11_disc_vanes_FL",
+      "name": "전륜 우측 FL 벤틸레이티드 로터 냉각 베인",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "GG25 고탄소 회주철 (방청 코팅)",
+      "oemRef": "GM 13502045 (Front Ventilated Rotor Ø276mm 참고)",
+      "fastening": "로터 로케이팅 스크류 + 휠 너트 클램핑",
+      "matingParts": [
+        "brake_disc_FL",
+        "r10_hub_FL"
+      ],
+      "sizeMM": [
+        27.6,
+        274.9,
+        274.9
+      ],
+      "centerMM": [
+        -699.2,
+        -208.8,
+        0
+      ],
+      "triangles": 752
+    },
+    {
+      "id": "r11_caliper_carrier_FL",
+      "name": "전륜 우측 FL 캘리퍼 캐리어 브래킷 · 슬라이드 핀",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "FCD500 구상흑연주철 + 경질크롬 가이드 핀",
+      "oemRef": "GM J300 Floating Caliper Anchor Bracket",
+      "fastening": "M12 고장력 캐리어 볼트 2개 체결",
+      "matingParts": [
+        "caliper_FL",
+        "knuckle_FL"
+      ],
+      "sizeMM": [
+        57.7,
+        111.4,
+        75.6
+      ],
+      "centerMM": [
+        -680.2,
+        -179,
+        99.4
+      ],
+      "triangles": 1148
+    },
+    {
+      "id": "r11_brake_pads_FL",
+      "name": "전륜 우측 FL 내·외측 브레이크 패드 & 백킹 플레이트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "NAO 세라믹/로우메탈릭 마찰재 + SPCC 강판 백킹",
+      "oemRef": "GM 13412272 (Front Brake Pad Kit 참고)",
+      "fastening": "스테인리스 어버트먼트 클립 슬라이드 안착",
+      "matingParts": [
+        "brake_disc_FL",
+        "caliper_FL",
+        "r11_caliper_carrier_FL"
+      ],
+      "sizeMM": [
+        41.3,
+        65.6,
+        73.6
+      ],
+      "centerMM": [
+        -688.2,
+        -179,
+        99.4
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "r11_caliper_bleeder_FL",
+      "name": "전륜 우측 FL 캘리퍼 피스톤 · 블리더 밸브 & 밴조 볼트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "페놀/경질크롬 피스톤 + 아연도금 스틸 밴조",
+      "oemRef": "GM J300 Hydraulic Disc Caliper Hardware",
+      "fastening": "M10 밴조 볼트 + 동 와셔 2매",
+      "matingParts": [
+        "caliper_FL",
+        "brakehose_FL"
+      ],
+      "sizeMM": [
+        29.8,
+        67.4,
+        57.8
+      ],
+      "centerMM": [
+        -652.4,
+        -168.9,
+        94.4
+      ],
+      "triangles": 160
+    },
+    {
+      "id": "r11_abs_tone_ring_FL",
+      "name": "전륜 우측 FL ABS 휠 스피드 톤링 (48치)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "착자 페라이트 엘라스토머 + 스테인리스 캐리어",
+      "oemRef": "GM Delta II Active Wheel Speed Encoder Ring",
+      "fastening": "허브 베어링 내륜 압입 일체형",
+      "matingParts": [
+        "r10_hub_FL",
+        "r11_abs_sensor_FL"
+      ],
+      "sizeMM": [
+        8,
+        76.7,
+        76.7
+      ],
+      "centerMM": [
+        -662.3,
+        -208.8,
+        0
+      ],
+      "triangles": 480
+    },
+    {
+      "id": "r11_abs_sensor_FL",
+      "name": "전륜 우측 FL ABS/ESC 휠 스피드 홀센서 & 배선",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "PA66-GF30 몰드 센서 + EPDM 이중피복 배선",
+      "oemRef": "GM 13329258 (Front Wheel Speed Sensor 참고)",
+      "fastening": "M6 볼트 1개 체결",
+      "matingParts": [
+        "r11_abs_tone_ring_FL",
+        "knuckle_FL",
+        "abs_unit"
+      ],
+      "sizeMM": [
+        112.6,
+        76.3,
+        43
+      ],
+      "centerMM": [
+        -602.5,
+        -139.8,
+        -40.9
+      ],
+      "triangles": 96
+    },
+    {
+      "id": "r11_disc_vanes_FR",
+      "name": "전륜 좌측 FR 벤틸레이티드 로터 냉각 베인",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "GG25 고탄소 회주철 (방청 코팅)",
+      "oemRef": "GM 13502045 (Front Ventilated Rotor Ø276mm 참고)",
+      "fastening": "로터 로케이팅 스크류 + 휠 너트 클램핑",
+      "matingParts": [
+        "brake_disc_FR",
+        "r10_hub_FR"
+      ],
+      "sizeMM": [
+        28,
+        274.9,
+        274.9
+      ],
+      "centerMM": [
+        699.4,
+        -208.8,
+        0
+      ],
+      "triangles": 752
+    },
+    {
+      "id": "r11_caliper_carrier_FR",
+      "name": "전륜 좌측 FR 캘리퍼 캐리어 브래킷 · 슬라이드 핀",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "FCD500 구상흑연주철 + 경질크롬 가이드 핀",
+      "oemRef": "GM J300 Floating Caliper Anchor Bracket",
+      "fastening": "M12 고장력 캐리어 볼트 2개 체결",
+      "matingParts": [
+        "caliper_FR",
+        "knuckle_FR"
+      ],
+      "sizeMM": [
+        57.7,
+        111.4,
+        75.6
+      ],
+      "centerMM": [
+        680.2,
+        -179,
+        99.4
+      ],
+      "triangles": 1148
+    },
+    {
+      "id": "r11_brake_pads_FR",
+      "name": "전륜 좌측 FR 내·외측 브레이크 패드 & 백킹 플레이트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "NAO 세라믹/로우메탈릭 마찰재 + SPCC 강판 백킹",
+      "oemRef": "GM 13412272 (Front Brake Pad Kit 참고)",
+      "fastening": "스테인리스 어버트먼트 클립 슬라이드 안착",
+      "matingParts": [
+        "brake_disc_FR",
+        "caliper_FR",
+        "r11_caliper_carrier_FR"
+      ],
+      "sizeMM": [
+        41.3,
+        65.6,
+        73.6
+      ],
+      "centerMM": [
+        688.2,
+        -179,
+        99.4
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "r11_caliper_bleeder_FR",
+      "name": "전륜 좌측 FR 캘리퍼 피스톤 · 블리더 밸브 & 밴조 볼트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "페놀/경질크롬 피스톤 + 아연도금 스틸 밴조",
+      "oemRef": "GM J300 Hydraulic Disc Caliper Hardware",
+      "fastening": "M10 밴조 볼트 + 동 와셔 2매",
+      "matingParts": [
+        "caliper_FR",
+        "brakehose_FR"
+      ],
+      "sizeMM": [
+        28.8,
+        67.4,
+        57.8
+      ],
+      "centerMM": [
+        652.9,
+        -168.9,
+        94.4
+      ],
+      "triangles": 160
+    },
+    {
+      "id": "r11_abs_tone_ring_FR",
+      "name": "전륜 좌측 FR ABS 휠 스피드 톤링 (48치)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "착자 페라이트 엘라스토머 + 스테인리스 캐리어",
+      "oemRef": "GM Delta II Active Wheel Speed Encoder Ring",
+      "fastening": "허브 베어링 내륜 압입 일체형",
+      "matingParts": [
+        "r10_hub_FR",
+        "r11_abs_sensor_FR"
+      ],
+      "sizeMM": [
+        8,
+        76.7,
+        76.7
+      ],
+      "centerMM": [
+        662.3,
+        -208.8,
+        0
+      ],
+      "triangles": 480
+    },
+    {
+      "id": "r11_abs_sensor_FR",
+      "name": "전륜 좌측 FR ABS/ESC 휠 스피드 홀센서 & 배선",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "PA66-GF30 몰드 센서 + EPDM 이중피복 배선",
+      "oemRef": "GM 13329258 (Front Wheel Speed Sensor 참고)",
+      "fastening": "M6 볼트 1개 체결",
+      "matingParts": [
+        "r11_abs_tone_ring_FR",
+        "knuckle_FR",
+        "abs_unit"
+      ],
+      "sizeMM": [
+        112.6,
+        76.3,
+        43
+      ],
+      "centerMM": [
+        602.5,
+        -139.8,
+        -40.9
+      ],
+      "triangles": 96
+    },
+    {
+      "id": "r11_disc_hat_RL",
+      "name": "후륜 우측 RL 솔리드 디스크 허브 햇",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "GG25 고탄소 회주철 (방청 코팅)",
+      "oemRef": "GM 13502134 (Rear Solid Rotor Ø268mm 참고)",
+      "fastening": "로터 로케이팅 스크류 + 휠 너트 클램핑",
+      "matingParts": [
+        "brake_disc_RL",
+        "r11_hub_RL"
+      ],
+      "sizeMM": [
+        24.9,
+        123.3,
+        123.3
+      ],
+      "centerMM": [
+        -707.5,
+        -208.8,
+        -2685
+      ],
+      "triangles": 688
+    },
+    {
+      "id": "r11_caliper_carrier_RL",
+      "name": "후륜 우측 RL 캘리퍼 캐리어 브래킷 · 슬라이드 핀",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "FCD500 구상흑연주철 + 경질크롬 가이드 핀",
+      "oemRef": "GM J300 Floating Caliper Anchor Bracket",
+      "fastening": "M12 고장력 캐리어 볼트 2개 체결",
+      "matingParts": [
+        "caliper_RL",
+        "wheelbearing_RL"
+      ],
+      "sizeMM": [
+        57.7,
+        111.4,
+        75.6
+      ],
+      "centerMM": [
+        -687.2,
+        -179,
+        -2585.6
+      ],
+      "triangles": 1148
+    },
+    {
+      "id": "r11_brake_pads_RL",
+      "name": "후륜 우측 RL 내·외측 브레이크 패드 & 백킹 플레이트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "NAO 세라믹/로우메탈릭 마찰재 + SPCC 강판 백킹",
+      "oemRef": "GM 13374966 (Rear Brake Pad Kit 참고)",
+      "fastening": "스테인리스 어버트먼트 클립 슬라이드 안착",
+      "matingParts": [
+        "brake_disc_RL",
+        "caliper_RL",
+        "r11_caliper_carrier_RL"
+      ],
+      "sizeMM": [
+        41.3,
+        65.6,
+        73.6
+      ],
+      "centerMM": [
+        -695.1,
+        -179,
+        -2585.6
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "r11_caliper_bleeder_RL",
+      "name": "후륜 우측 RL 캘리퍼 피스톤 · 블리더 밸브 & 밴조 볼트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "페놀/경질크롬 피스톤 + 아연도금 스틸 밴조",
+      "oemRef": "GM J300 Hydraulic Disc Caliper Hardware",
+      "fastening": "M10 밴조 볼트 + 동 와셔 2매",
+      "matingParts": [
+        "caliper_RL",
+        "brakehose_RL"
+      ],
+      "sizeMM": [
+        29.8,
+        67.4,
+        57.8
+      ],
+      "centerMM": [
+        -659.3,
+        -168.9,
+        -2590.6
+      ],
+      "triangles": 160
+    },
+    {
+      "id": "r11_abs_tone_ring_RL",
+      "name": "후륜 우측 RL ABS 휠 스피드 톤링 (48치)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "착자 페라이트 엘라스토머 + 스테인리스 캐리어",
+      "oemRef": "GM Delta II Active Wheel Speed Encoder Ring",
+      "fastening": "허브 베어링 내륜 압입 일체형",
+      "matingParts": [
+        "r11_hub_RL",
+        "r11_abs_sensor_RL"
+      ],
+      "sizeMM": [
+        8,
+        76.7,
+        76.7
+      ],
+      "centerMM": [
+        -669.3,
+        -208.8,
+        -2685
+      ],
+      "triangles": 480
+    },
+    {
+      "id": "r11_abs_sensor_RL",
+      "name": "후륜 우측 RL ABS/ESC 휠 스피드 홀센서 & 배선",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "PA66-GF30 몰드 센서 + EPDM 이중피복 배선",
+      "oemRef": "GM 13346945 (Rear Wheel Speed Sensor 참고)",
+      "fastening": "M6 볼트 1개 체결",
+      "matingParts": [
+        "r11_abs_tone_ring_RL",
+        "wheelbearing_RL",
+        "abs_unit"
+      ],
+      "sizeMM": [
+        119.5,
+        76.3,
+        43
+      ],
+      "centerMM": [
+        -606,
+        -139.8,
+        -2644.1
+      ],
+      "triangles": 96
+    },
+    {
+      "id": "r11_disc_hat_RR",
+      "name": "후륜 좌측 RR 솔리드 디스크 허브 햇",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "GG25 고탄소 회주철 (방청 코팅)",
+      "oemRef": "GM 13502134 (Rear Solid Rotor Ø268mm 참고)",
+      "fastening": "로터 로케이팅 스크류 + 휠 너트 클램핑",
+      "matingParts": [
+        "brake_disc_RR",
+        "r11_hub_RR"
+      ],
+      "sizeMM": [
+        25.2,
+        123.3,
+        123.3
+      ],
+      "centerMM": [
+        707.7,
+        -208.8,
+        -2685
+      ],
+      "triangles": 688
+    },
+    {
+      "id": "r11_caliper_carrier_RR",
+      "name": "후륜 좌측 RR 캘리퍼 캐리어 브래킷 · 슬라이드 핀",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "FCD500 구상흑연주철 + 경질크롬 가이드 핀",
+      "oemRef": "GM J300 Floating Caliper Anchor Bracket",
+      "fastening": "M12 고장력 캐리어 볼트 2개 체결",
+      "matingParts": [
+        "caliper_RR",
+        "wheelbearing_RR"
+      ],
+      "sizeMM": [
+        57.7,
+        111.4,
+        75.6
+      ],
+      "centerMM": [
+        687.2,
+        -179,
+        -2585.6
+      ],
+      "triangles": 1148
+    },
+    {
+      "id": "r11_brake_pads_RR",
+      "name": "후륜 좌측 RR 내·외측 브레이크 패드 & 백킹 플레이트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "NAO 세라믹/로우메탈릭 마찰재 + SPCC 강판 백킹",
+      "oemRef": "GM 13374966 (Rear Brake Pad Kit 참고)",
+      "fastening": "스테인리스 어버트먼트 클립 슬라이드 안착",
+      "matingParts": [
+        "brake_disc_RR",
+        "caliper_RR",
+        "r11_caliper_carrier_RR"
+      ],
+      "sizeMM": [
+        41.3,
+        65.6,
+        73.6
+      ],
+      "centerMM": [
+        695.1,
+        -179,
+        -2585.6
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "r11_caliper_bleeder_RR",
+      "name": "후륜 좌측 RR 캘리퍼 피스톤 · 블리더 밸브 & 밴조 볼트",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "페놀/경질크롬 피스톤 + 아연도금 스틸 밴조",
+      "oemRef": "GM J300 Hydraulic Disc Caliper Hardware",
+      "fastening": "M10 밴조 볼트 + 동 와셔 2매",
+      "matingParts": [
+        "caliper_RR",
+        "brakehose_RR"
+      ],
+      "sizeMM": [
+        28.8,
+        67.4,
+        57.8
+      ],
+      "centerMM": [
+        659.8,
+        -168.9,
+        -2590.6
+      ],
+      "triangles": 160
+    },
+    {
+      "id": "r11_abs_tone_ring_RR",
+      "name": "후륜 좌측 RR ABS 휠 스피드 톤링 (48치)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "착자 페라이트 엘라스토머 + 스테인리스 캐리어",
+      "oemRef": "GM Delta II Active Wheel Speed Encoder Ring",
+      "fastening": "허브 베어링 내륜 압입 일체형",
+      "matingParts": [
+        "r11_hub_RR",
+        "r11_abs_sensor_RR"
+      ],
+      "sizeMM": [
+        8,
+        76.7,
+        76.7
+      ],
+      "centerMM": [
+        669.3,
+        -208.8,
+        -2685
+      ],
+      "triangles": 480
+    },
+    {
+      "id": "r11_abs_sensor_RR",
+      "name": "후륜 좌측 RR ABS/ESC 휠 스피드 홀센서 & 배선",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "PA66-GF30 몰드 센서 + EPDM 이중피복 배선",
+      "oemRef": "GM 13346945 (Rear Wheel Speed Sensor 참고)",
+      "fastening": "M6 볼트 1개 체결",
+      "matingParts": [
+        "r11_abs_tone_ring_RR",
+        "wheelbearing_RR",
+        "abs_unit"
+      ],
+      "sizeMM": [
+        119.5,
+        76.3,
+        43
+      ],
+      "centerMM": [
+        606,
+        -139.8,
+        -2644.1
+      ],
+      "triangles": 96
+    },
+    {
+      "id": "r11_brake_line_clips",
+      "name": "하부 이중 브레이크 유압 라인 분배 클립",
+      "system": "brakes",
+      "systemLabel": "브레이크",
+      "group": "4륜 디스크 브레이크·ABS",
+      "materialSpec": "POM 아세탈 내충격 클립",
+      "oemRef": "GM 13269390 (Underbody Brake Line Retainer Clips 참고)",
+      "fastening": "차체 용접 스터드 스냅 체결",
+      "matingParts": [
+        "brakeline_-1",
+        "brakeline_1",
+        "floorpan"
+      ],
+      "sizeMM": [
+        678.2,
+        11.9,
+        1861.6
+      ],
+      "centerMM": [
+        0,
+        -175,
+        -1566.3
+      ],
+      "triangles": 120
+    },
+    {
+      "id": "r11_swaybar_bushings",
+      "name": "전륜 스태빌라이저 바 D-부싱 · U-클램프",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "전륜 맥퍼슨·C-EPS 조향",
+      "materialSpec": "내마모 천연고무 + 아연도금 스틸 U-클램프",
+      "oemRef": "GM 13281781 (Front Stabilizer Bar Bushing 참고)",
+      "fastening": "M10 플랜지 볼트 4개 체결",
+      "matingParts": [
+        "front_antiroll",
+        "front_subframe"
+      ],
+      "sizeMM": [
+        811.5,
+        43.4,
+        71.6
+      ],
+      "centerMM": [
+        0,
+        -236.9,
+        141.2
+      ],
+      "triangles": 360
+    },
+    {
+      "id": "r11_sway_link_joints_FL",
+      "name": "스태빌라이저 엔드링크 볼 조인트 FL",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "전륜 맥퍼슨·C-EPS 조향",
+      "materialSpec": "단조 스틸 볼스터드 + CR 고무 부트",
+      "oemRef": "GM 13258052 (Front Stabilizer Shaft Link 참고)",
+      "fastening": "M10 록너트 체결",
+      "matingParts": [
+        "antiroll_link_FL",
+        "front_antiroll",
+        "damper_body_FL"
+      ],
+      "sizeMM": [
+        53.2,
+        155.1,
+        89.8
+      ],
+      "centerMM": [
+        -609.3,
+        -169.1,
+        67.5
+      ],
+      "triangles": 168
+    },
+    {
+      "id": "r11_sway_link_joints_FR",
+      "name": "스태빌라이저 엔드링크 볼 조인트 FR",
+      "system": "suspension",
+      "systemLabel": "서스펜션·구동축",
+      "group": "전륜 맥퍼슨·C-EPS 조향",
+      "materialSpec": "단조 스틸 볼스터드 + CR 고무 부트",
+      "oemRef": "GM 13258052 (Front Stabilizer Shaft Link 참고)",
+      "fastening": "M10 록너트 체결",
+      "matingParts": [
+        "antiroll_link_FR",
+        "front_antiroll",
+        "damper_body_FR"
+      ],
+      "sizeMM": [
+        53.2,
+        155.1,
+        89.8
+      ],
+      "centerMM": [
+        609.3,
+        -169.1,
+        67.5
+      ],
+      "triangles": 168
+    },
+    {
+      "id": "r11_subframe_bushings",
+      "name": "전방 서브프레임 4점 하이드로 마운트 · 크래시 브래킷",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "전륜 맥퍼슨·C-EPS 조향",
+      "materialSpec": "천연고무/스틸 본딩 부싱 + M14 고장력 볼트",
+      "oemRef": "GM 13248540 (Front Suspension Cradle Mounts 참고)",
+      "fastening": "M14×2.0 고장력 볼트 4개 체결",
+      "matingParts": [
+        "front_subframe",
+        "rail_L",
+        "rail_R"
+      ],
+      "sizeMM": [
+        1012.3,
+        63.6,
+        370.9
+      ],
+      "centerMM": [
+        0,
+        -236.7,
+        -97
+      ],
+      "triangles": 512
+    },
+    {
+      "id": "r11_steering_ishaft",
+      "name": "조향 중간축 (2단 유니버설 조인트 · 방화벽 부트)",
+      "system": "steering",
+      "systemLabel": "조향",
+      "group": "전륜 맥퍼슨·C-EPS 조향",
+      "materialSpec": "냉간단조 합금강 요크 + 니들 베어링 십자축",
+      "oemRef": "GM 13314002 (Intermediate Steering Shaft 참고)",
+      "fastening": "스플라인 클램프 핀치 볼트 2개 체결",
+      "matingParts": [
+        "steering_column",
+        "steering_rack",
+        "r11_steering_pinion",
+        "bay_firewall"
+      ],
+      "sizeMM": [
+        88.5,
+        204.5,
+        260.5
+      ],
+      "centerMM": [
+        343.6,
+        -42.6,
+        -337.1
+      ],
+      "triangles": 744
+    },
+    {
+      "id": "r11_steering_pinion",
+      "name": "랙 피니언 입력 하우징 · 랙 마운트 클램프",
+      "system": "steering",
+      "systemLabel": "조향",
+      "group": "전륜 맥퍼슨·C-EPS 조향",
+      "materialSpec": "다이캐스트 알루미늄 하우징 + 침탄강 피니언",
+      "oemRef": "GM 13337961 (Rack & Pinion Input Housing 참고)",
+      "fastening": "M12 서브프레임 볼트 4개 체결",
+      "matingParts": [
+        "steering_rack",
+        "r11_steering_ishaft",
+        "front_subframe"
+      ],
+      "sizeMM": [
+        596.4,
+        68.6,
+        51.7
+      ],
+      "centerMM": [
+        40.6,
+        -153.6,
+        -218.8
+      ],
+      "triangles": 208
+    },
+    {
+      "id": "r11_eps_ecu",
+      "name": "C-EPS 전동 조향 제어기 (히트싱크 모듈)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전륜 맥퍼슨·C-EPS 조향",
+      "materialSpec": "압출 알루미늄 히트싱크 케이스 + 고전류 MOSFET 기판",
+      "oemRef": "GM Delta II C-EPS Power Steering Control Module",
+      "fastening": "모터 하우징 일체 볼트 체결",
+      "matingParts": [
+        "steering_motor",
+        "steering_column",
+        "r11_can_backbone"
+      ],
+      "sizeMM": [
+        71.6,
+        51.7,
+        33.8
+      ],
+      "centerMM": [
+        278.4,
+        -11.9,
+        -269.5
+      ],
+      "triangles": 84
+    },
+    {
+      "id": "r11_exhaust_vband",
+      "name": "터보–다운파이프 V-밴드 클램프 · 메탈 가스켓",
+      "system": "exhaust",
+      "systemLabel": "배기",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "SUS309 내열 스테인리스강",
+      "oemRef": "GM 55565351 (Turbo Outlet V-Band Clamp 참고)",
+      "fastening": "T-볼트 V-밴드 록너트 체결",
+      "matingParts": [
+        "turbo",
+        "downpipe"
+      ],
+      "sizeMM": [
+        80.5,
+        84.9,
+        15.9
+      ],
+      "centerMM": [
+        -71.6,
+        45.9,
+        -194.9
+      ],
+      "triangles": 560
+    },
+    {
+      "id": "r11_exhaust_flexpipe",
+      "name": "배기 주름 플렉스 파이프 (진동 절연 벨로즈)",
+      "system": "exhaust",
+      "systemLabel": "배기",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "SUS321 이중 주름 벨로즈 + 스테인리스 와이어 브레이드",
+      "oemRef": "GM 13265369 (Front Exhaust Flex Pipe 참고)",
+      "fastening": "전·후단 TIG 용접",
+      "matingParts": [
+        "downpipe",
+        "catalyst"
+      ],
+      "sizeMM": [
+        85.8,
+        70.6,
+        89.9
+      ],
+      "centerMM": [
+        26.3,
+        -303.3,
+        -480.8
+      ],
+      "triangles": 4672
+    },
+    {
+      "id": "r11_o2_upstream",
+      "name": "전단 광대역 산소센서 (HO2S Bank 1 Sensor 1)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "지르코니아 세라믹 소자 + SUS310 보호 튜브",
+      "oemRef": "GM 55569903 (Upstream Wideband O2 Sensor 참고)",
+      "fastening": "M18×1.5 나사 보스 체결",
+      "matingParts": [
+        "downpipe",
+        "ecu"
+      ],
+      "sizeMM": [
+        97.8,
+        147.9,
+        84.2
+      ],
+      "centerMM": [
+        -67.8,
+        -18,
+        -258.7
+      ],
+      "triangles": 96
+    },
+    {
+      "id": "r11_o2_downstream",
+      "name": "후단 촉매 감시 산소센서 (HO2S Bank 1 Sensor 2)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "지르코니아 세라믹 소자 + 내열 피복 하니스",
+      "oemRef": "GM 55572216 (Downstream Heated O2 Sensor 참고)",
+      "fastening": "M18×1.5 나사 보스 체결",
+      "matingParts": [
+        "catalyst",
+        "underbody_exhaust"
+      ],
+      "sizeMM": [
+        86.2,
+        134.1,
+        54.4
+      ],
+      "centerMM": [
+        93.3,
+        -229.3,
+        -840.4
+      ],
+      "triangles": 96
+    },
+    {
+      "id": "r11_exhaust_flange_mid",
+      "name": "배기 중통 2볼트 플랜지 · 스프링 볼트",
+      "system": "exhaust",
+      "systemLabel": "배기",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "SUS409 플랜지 + 팽창 흑연 가스켓",
+      "oemRef": "GM 13275797 (Exhaust Mid-Pipe Flange & Gasket 참고)",
+      "fastening": "M10 스프링 볼트 2개 체결",
+      "matingParts": [
+        "catalyst",
+        "underbody_exhaust"
+      ],
+      "sizeMM": [
+        81.5,
+        63.6,
+        27.4
+      ],
+      "centerMM": [
+        39.8,
+        -303.3,
+        -849.5
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "r11_exhaust_hangers",
+      "name": "배기 방진 고무 행거 아이솔레이터 (5개소)",
+      "system": "exhaust",
+      "systemLabel": "배기",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "고내열 EPDM 탄성체 + SUS409 행거 로드",
+      "oemRef": "GM 13276148 (Exhaust System Rubber Insulators 참고)",
+      "fastening": "용접 행거 핀 압입 결합",
+      "matingParts": [
+        "underbody_exhaust",
+        "resonator",
+        "muffler",
+        "floorpan",
+        "rear_floor"
+      ],
+      "sizeMM": [
+        420.6,
+        147.2,
+        2338.9
+      ],
+      "centerMM": [
+        241.2,
+        -211.8,
+        -2073.4
+      ],
+      "triangles": 380
+    },
+    {
+      "id": "r11_heatshield_cat",
+      "name": "하부 촉매·센터터널 알루미늄 열차폐판",
+      "system": "exhaust",
+      "systemLabel": "배기",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "A1050 2중 엠보싱 알루미늄 시트 (0.6mm)",
+      "oemRef": "GM 13265805 (Center Tunnel Exhaust Heat Shield 참고)",
+      "fastening": "차체 스터드 스틸 스피드 너트 8개",
+      "matingParts": [
+        "catalyst",
+        "resonator",
+        "center_tunnel"
+      ],
+      "sizeMM": [
+        181,
+        49.7,
+        1153.6
+      ],
+      "centerMM": [
+        39.8,
+        -225.7,
+        -1143.6
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_heatshield_muffler",
+      "name": "리어 머플러 트렁크 플로어 열차폐판",
+      "system": "exhaust",
+      "systemLabel": "배기",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "A1050 엠보싱 알루미늄 시트",
+      "oemRef": "GM 13265809 (Rear Muffler Floor Heat Shield 참고)",
+      "fastening": "스터드 와셔 너트 5개 체결",
+      "matingParts": [
+        "muffler",
+        "rear_floor"
+      ],
+      "sizeMM": [
+        373.4,
+        63.6,
+        437.6
+      ],
+      "centerMM": [
+        298.1,
+        -199.9,
+        -3182.2
+      ],
+      "triangles": 24
+    },
+    {
+      "id": "r11_tailpipe_tip",
+      "name": "배기 테일파이프 크롬 피니셔 팁",
+      "system": "exhaust",
+      "systemLabel": "배기",
+      "group": "배기·촉매·열차폐",
+      "materialSpec": "SUS304 경면 연마 스테인리스강",
+      "oemRef": "GM 1.4T Sport Exhaust Finisher Tip",
+      "fastening": "하부 셋스크류 클램프 체결",
+      "matingParts": [
+        "tailpipe",
+        "muffler"
+      ],
+      "sizeMM": [
+        75.6,
+        75.6,
+        89
+      ],
+      "centerMM": [
+        355,
+        -243.6,
+        -3577.3
+      ],
+      "triangles": 624
+    },
+    {
+      "id": "r11_fuel_straps",
+      "name": "연료탱크 스틸 고정 스트랩 (2열 밴드)",
+      "system": "fuel",
+      "systemLabel": "연료",
+      "group": "연료·EVAP 시스템",
+      "materialSpec": "GA 아연도금 고장력 강판 + 방진 고무 라이너",
+      "oemRef": "GM 13267375 / 13267376 (Fuel Tank Retaining Straps 참고)",
+      "fastening": "전단 힌지 후크 + 후단 M10 볼트 체결",
+      "matingParts": [
+        "fuel_tank",
+        "rear_floor"
+      ],
+      "sizeMM": [
+        462.5,
+        139.2,
+        473.4
+      ],
+      "centerMM": [
+        -179,
+        -224,
+        -2190.4
+      ],
+      "triangles": 288
+    },
+    {
+      "id": "r11_fuel_lockring",
+      "name": "연료펌프 모듈 록링 · 퀵커넥트 커넥터",
+      "system": "fuel",
+      "systemLabel": "연료",
+      "group": "연료·EVAP 시스템",
+      "materialSpec": "SUS430 스틸 록링 + FKM 바이톤 O-링",
+      "oemRef": "GM 13587074 (Fuel Pump Module Lock Ring 참고)",
+      "fastening": "바요넷 회전 잠금 방식",
+      "matingParts": [
+        "fuel_pump",
+        "fuel_tank",
+        "r11_fuel_hardlines"
+      ],
+      "sizeMM": [
+        100.4,
+        31.3,
+        127.3
+      ],
+      "centerMM": [
+        -198.9,
+        -149.9,
+        -2174.3
+      ],
+      "triangles": 564
+    },
+    {
+      "id": "r11_ftp_sensor",
+      "name": "연료탱크 압력 센서 (FTP) · 롤오버 밸브",
+      "system": "fuel",
+      "systemLabel": "연료",
+      "group": "연료·EVAP 시스템",
+      "materialSpec": "POM 내연료 폴리머 + MEMS 압력 센서",
+      "oemRef": "GM 13502903 (Fuel Tank Pressure Sensor 참고)",
+      "fastening": "그로밋 압입 + 3핀 방수 커넥터",
+      "matingParts": [
+        "fuel_tank",
+        "evap_canister"
+      ],
+      "sizeMM": [
+        303.3,
+        34.8,
+        89.5
+      ],
+      "centerMM": [
+        -182.5,
+        -153.6,
+        -2196.7
+      ],
+      "triangles": 140
+    },
+    {
+      "id": "r11_evap_vent_valve",
+      "name": "EVAP 캐니스터 벤트 솔레노이드 · 더스트 필터",
+      "system": "fuel",
+      "systemLabel": "연료",
+      "group": "연료·EVAP 시스템",
+      "materialSpec": "PA66-GF30 솔레노이드 + 발수 부직포 필터",
+      "oemRef": "GM 13575703 (Vapor Canister Vent Solenoid 참고)",
+      "fastening": "캐니스터 슬라이드 브래킷 + 퀵커넥트 호스",
+      "matingParts": [
+        "evap_canister",
+        "fuel_tank"
+      ],
+      "sizeMM": [
+        79.6,
+        35.3,
+        45.7
+      ],
+      "centerMM": [
+        -548.9,
+        -240.7,
+        -2489.1
+      ],
+      "triangles": 124
+    },
+    {
+      "id": "r11_fuel_hardlines",
+      "name": "하부 연료 공급·EVAP 증발가스 이중 하드라인",
+      "system": "fuel",
+      "systemLabel": "연료",
+      "group": "연료·EVAP 시스템",
+      "materialSpec": "PA12 다층 전도성 나일론 + 코팅 스틸 파이프",
+      "oemRef": "GM 13265260 (Underbody Fuel & Vapor Feed Bundle 참고)",
+      "fastening": "하부 멀티 클립 고정 + 퀵커넥트 피팅",
+      "matingParts": [
+        "r11_fuel_lockring",
+        "fuelrail",
+        "evap_canister",
+        "bay_purge_valve"
+      ],
+      "sizeMM": [
+        279.3,
+        368.5,
+        2473.4
+      ],
+      "centerMM": [
+        -369.3,
+        -33.2,
+        -1070.8
+      ],
+      "triangles": 180
+    },
+    {
+      "id": "r11_fuel_filler_door",
+      "name": "주유구 하우징 · 힌지 도어 & 테더 연료캡",
+      "system": "fuel",
+      "systemLabel": "연료",
+      "group": "연료·EVAP 시스템",
+      "materialSpec": "PA66 하우징 + FKM 씰 압력 릴리프 캡",
+      "oemRef": "GM 95995094 (Tethered Fuel Filler Cap & Pocket 참고)",
+      "fastening": "쿼터패널 스냅 하우징 + 나사산 연료캡",
+      "matingParts": [
+        "filler_neck",
+        "fuel_tank"
+      ],
+      "sizeMM": [
+        41.8,
+        83.5,
+        87.5
+      ],
+      "centerMM": [
+        -817.4,
+        107.4,
+        -2859
+      ],
+      "triangles": 124
+    },
+    {
+      "id": "r11_crashbox_FL",
+      "name": "전방 크래시 박스 (에너지 흡수 변형체) FL",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "DP600 이상복합조직 고장력강 (크러시 비드 성형)",
+      "oemRef": "GM 13265678 / 13265679 (Front Bumper Crash Box 참고)",
+      "fastening": "M10 플랜지 볼트 4개 체결",
+      "matingParts": [
+        "front_crashrail_L",
+        "front_bumper_beam"
+      ],
+      "sizeMM": [
+        73.6,
+        85.5,
+        93.5
+      ],
+      "centerMM": [
+        -566.8,
+        -104.4,
+        641.4
+      ],
+      "triangles": 60
+    },
+    {
+      "id": "r11_crashbox_RL",
+      "name": "후방 크래시 박스 (후면 충돌 흡수체) RL",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "DP600 고장력 강판",
+      "oemRef": "GM Delta II Rear Energy Absorber Crash Box",
+      "fastening": "M10 볼트 4개 체결",
+      "matingParts": [
+        "rail_L",
+        "rear_bumper_beam"
+      ],
+      "sizeMM": [
+        61.7,
+        67.6,
+        263.5
+      ],
+      "centerMM": [
+        -566.8,
+        -119.3,
+        -3515.4
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "r11_crashbox_FR",
+      "name": "전방 크래시 박스 (에너지 흡수 변형체) FR",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "DP600 이상복합조직 고장력강 (크러시 비드 성형)",
+      "oemRef": "GM 13265678 / 13265679 (Front Bumper Crash Box 참고)",
+      "fastening": "M10 플랜지 볼트 4개 체결",
+      "matingParts": [
+        "front_crashrail_R",
+        "front_bumper_beam"
+      ],
+      "sizeMM": [
+        73.6,
+        85.5,
+        93.5
+      ],
+      "centerMM": [
+        566.8,
+        -104.4,
+        641.4
+      ],
+      "triangles": 60
+    },
+    {
+      "id": "r11_crashbox_RR",
+      "name": "후방 크래시 박스 (후면 충돌 흡수체) RR",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "DP600 고장력 강판",
+      "oemRef": "GM Delta II Rear Energy Absorber Crash Box",
+      "fastening": "M10 볼트 4개 체결",
+      "matingParts": [
+        "rail_R",
+        "rear_bumper_beam"
+      ],
+      "sizeMM": [
+        61.7,
+        67.6,
+        263.5
+      ],
+      "centerMM": [
+        566.8,
+        -119.3,
+        -3515.4
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "r11_pedestrian_beam",
+      "name": "전방 하부 보행자 충돌 보호 서포트 빔",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "SAPH440 고장력 강판 + 에너지 흡수 폼 지지",
+      "oemRef": "GM Delta II Lower Pedestrian Impact Stiffener",
+      "fastening": "서브프레임 연장 브래킷 볼트 체결",
+      "matingParts": [
+        "front_crashrail_L",
+        "front_crashrail_R",
+        "front_bumper_beam"
+      ],
+      "sizeMM": [
+        1372.3,
+        45.1,
+        119
+      ],
+      "centerMM": [
+        0,
+        -189.9,
+        663.4
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "r11_roof_bows",
+      "name": "루프 크로스 보우 보강 멤버 (3열 전복 보호)",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "780~980 MPa 초고장력 냉연강판 (AHSS)",
+      "oemRef": "GM Delta II Roof Cross-Member Bows (Front/Center/Rear)",
+      "fastening": "스팟 용접 + 구조용 에폭시 접착",
+      "matingParts": [
+        "roof",
+        "A_pillar_L",
+        "A_pillar_R",
+        "B_pillar_L",
+        "B_pillar_R",
+        "C_pillar_L",
+        "C_pillar_R"
+      ],
+      "sizeMM": [
+        1402.2,
+        17.9,
+        1157.5
+      ],
+      "centerMM": [
+        0,
+        893,
+        -1690.6
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_cant_rails",
+      "name": "루프 사이드 캔트레일 (좌·우 상부 종방향 보강재)",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "980 MPa 초고장력 강판 폐단면",
+      "oemRef": "GM Delta II Roof Side Rail Outer/Inner",
+      "fastening": "레이저 브레이징 + 스팟 용접",
+      "matingParts": [
+        "r11_roof_bows",
+        "A_pillar_L",
+        "A_pillar_R",
+        "C_pillar_L",
+        "C_pillar_R"
+      ],
+      "sizeMM": [
+        1453.9,
+        38.8,
+        1193.7
+      ],
+      "centerMM": [
+        0,
+        893.5,
+        -1690.6
+      ],
+      "triangles": 144
+    },
+    {
+      "id": "r11_door_beam_front_-1",
+      "name": "도어 사이드 임팩트 보론강 가드 빔 front -1",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "22MnB5 핫스탬핑 초고장력 보론강 (1500 MPa)",
+      "oemRef": "GM J300 Door Side Impact Guard Beam",
+      "fastening": "도어 전·후 인너패널 브래킷 스팟 용접",
+      "matingParts": [
+        "r10_door_frame_front_-1"
+      ],
+      "sizeMM": [
+        25.9,
+        121.3,
+        1006.4
+      ],
+      "centerMM": [
+        -807.5,
+        -5,
+        -1098.9
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "r11_door_beam_rear_-1",
+      "name": "도어 사이드 임팩트 보론강 가드 빔 rear -1",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "22MnB5 핫스탬핑 초고장력 보론강 (1500 MPa)",
+      "oemRef": "GM J300 Door Side Impact Guard Beam",
+      "fastening": "도어 전·후 인너패널 브래킷 스팟 용접",
+      "matingParts": [
+        "r10_door_frame_rear_-1"
+      ],
+      "sizeMM": [
+        25.9,
+        121.3,
+        966.6
+      ],
+      "centerMM": [
+        -807.5,
+        -5,
+        -2133.1
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "r11_door_beam_front_1",
+      "name": "도어 사이드 임팩트 보론강 가드 빔 front 1",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "22MnB5 핫스탬핑 초고장력 보론강 (1500 MPa)",
+      "oemRef": "GM J300 Door Side Impact Guard Beam",
+      "fastening": "도어 전·후 인너패널 브래킷 스팟 용접",
+      "matingParts": [
+        "r10_door_frame_front_1"
+      ],
+      "sizeMM": [
+        25.9,
+        121.3,
+        1006.4
+      ],
+      "centerMM": [
+        807.5,
+        -5,
+        -1098.9
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "r11_door_beam_rear_1",
+      "name": "도어 사이드 임팩트 보론강 가드 빔 rear 1",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "22MnB5 핫스탬핑 초고장력 보론강 (1500 MPa)",
+      "oemRef": "GM J300 Door Side Impact Guard Beam",
+      "fastening": "도어 전·후 인너패널 브래킷 스팟 용접",
+      "matingParts": [
+        "r10_door_frame_rear_1"
+      ],
+      "sizeMM": [
+        25.9,
+        121.3,
+        966.6
+      ],
+      "centerMM": [
+        807.5,
+        -5,
+        -2133.1
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "r11_b_pillar_reinf",
+      "name": "B필러 핫스탬핑 보론강 내부 보강재 (좌·우)",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "22MnB5 핫스탬핑 보론강 (테일러드 웰디드 블랭크)",
+      "oemRef": "GM Delta II B-Pillar Inner Reinforcement",
+      "fastening": "다점 스팟 용접",
+      "matingParts": [
+        "B_pillar_L",
+        "B_pillar_R",
+        "sill_L",
+        "sill_R",
+        "r11_roof_bows"
+      ],
+      "sizeMM": [
+        1567.2,
+        1040.2,
+        124.3
+      ],
+      "centerMM": [
+        0,
+        369.9,
+        -1690.6
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "r11_floor_cross_braces",
+      "name": "플로어팬 횡방향 시트 크로스 브레이스 (3열)",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "DP780 고장력 강판 해트(Hat) 단면",
+      "oemRef": "GM Delta II Floor Pan Seat Crossmembers",
+      "fastening": "스팟 용접",
+      "matingParts": [
+        "floorpan",
+        "sill_L",
+        "sill_R",
+        "center_tunnel"
+      ],
+      "sizeMM": [
+        1471.8,
+        21.9,
+        956.7
+      ],
+      "centerMM": [
+        0,
+        -151.2,
+        -1511.6
+      ],
+      "triangles": 72
+    },
+    {
+      "id": "r11_tow_hook_boss",
+      "name": "전방 범퍼 빔 견인 고리 소켓 · 토우 아이",
+      "system": "structure",
+      "systemLabel": "차체 골격",
+      "group": "BIW 충돌 골격",
+      "materialSpec": "S45C 단조 탄소강",
+      "oemRef": "GM 13265685 (Front Tow Eye Socket 참고)",
+      "fastening": "역나사(LH Thread) 체결",
+      "matingParts": [
+        "front_bumper_beam"
+      ],
+      "sizeMM": [
+        54.7,
+        31.8,
+        76
+      ],
+      "centerMM": [
+        -462.4,
+        -39.8,
+        753
+      ],
+      "triangles": 576
+    },
+    {
+      "id": "r11_grille_upper",
+      "name": "쉐보레 듀얼포트 상단 라디에이터 그릴",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "ASA 내후성 수지 + 크롬 도금 ABS 몰딩",
+      "oemRef": "GM 95225615 (2014 Cruze Upper Dual-Port Grille 참고)",
+      "fastening": "범퍼 페시아 스냅 탭 체결",
+      "matingParts": [
+        "front_fascia",
+        "r11_bowtie_emblem"
+      ],
+      "sizeMM": [
+        803.5,
+        82.5,
+        13.4
+      ],
+      "centerMM": [
+        0,
+        196.9,
+        940.5
+      ],
+      "triangles": 228
+    },
+    {
+      "id": "r11_grille_lower",
+      "name": "쉐보레 듀얼포트 하단 허니콤 에어 인테이크 그릴",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "ASA 허니콤 메쉬 + 크롬 ABS 트림",
+      "oemRef": "GM 95167964 (2014 Cruze Lower Bumper Grille 참고)",
+      "fastening": "범퍼 스냅 클립 체결",
+      "matingParts": [
+        "front_fascia",
+        "intercooler",
+        "radiator"
+      ],
+      "sizeMM": [
+        928.8,
+        134.2,
+        13.4
+      ],
+      "centerMM": [
+        0,
+        31.8,
+        940.5
+      ],
+      "triangles": 276
+    },
+    {
+      "id": "r11_bowtie_emblem",
+      "name": "쉐보레 골드 보타이 엠블럼 · 센터 바",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "PMMA 엠블럼 + 크롬 베이스 플레이트",
+      "oemRef": "GM 95032016 (Front Grille Bowtie Emblem 참고)",
+      "fastening": "센터 바 클립 + 양면 폼 테이프",
+      "matingParts": [
+        "r11_grille_upper",
+        "r11_grille_lower",
+        "front_fascia"
+      ],
+      "sizeMM": [
+        835.3,
+        47.7,
+        14.4
+      ],
+      "centerMM": [
+        0,
+        127.3,
+        946
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_foglamp_R",
+      "name": "전방 안개등 하우징 · 크롬 베젤 R",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "PC 투명 렌즈 + PBT 반사경 + ABS 베젤",
+      "oemRef": "GM 95169824 / 95169825 (Front Fog Lamp Assembly 참고)",
+      "fastening": "범퍼 브래킷 스크류 3개 체결",
+      "matingParts": [
+        "front_fascia",
+        "plus_front_harness"
+      ],
+      "sizeMM": [
+        184,
+        77.6,
+        19.4
+      ],
+      "centerMM": [
+        -671.3,
+        27.8,
+        941.5
+      ],
+      "triangles": 604
+    },
+    {
+      "id": "r11_headlamp_projectors_R",
+      "name": "헤드램프 듀얼 옵틱 리플렉터 · 방향지시등 R",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "알루미늄 증착 BMC 리플렉터 + 앰버 아크릴 렌즈",
+      "oemRef": "GM 2014 Cruze Headlamp Internal Optics",
+      "fastening": "헤드램프 하우징 내부 마운트",
+      "matingParts": [
+        "headlight_-1",
+        "bay_headlamp_back_R"
+      ],
+      "sizeMM": [
+        240.7,
+        53.7,
+        13.9
+      ],
+      "centerMM": [
+        -646.4,
+        211.8,
+        944.7
+      ],
+      "triangles": 172
+    },
+    {
+      "id": "r11_foglamp_L",
+      "name": "전방 안개등 하우징 · 크롬 베젤 L",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "PC 투명 렌즈 + PBT 반사경 + ABS 베젤",
+      "oemRef": "GM 95169824 / 95169825 (Front Fog Lamp Assembly 참고)",
+      "fastening": "범퍼 브래킷 스크류 3개 체결",
+      "matingParts": [
+        "front_fascia",
+        "plus_front_harness"
+      ],
+      "sizeMM": [
+        184,
+        77.6,
+        19.4
+      ],
+      "centerMM": [
+        671.3,
+        27.8,
+        941.5
+      ],
+      "triangles": 604
+    },
+    {
+      "id": "r11_headlamp_projectors_L",
+      "name": "헤드램프 듀얼 옵틱 리플렉터 · 방향지시등 L",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "알루미늄 증착 BMC 리플렉터 + 앰버 아크릴 렌즈",
+      "oemRef": "GM 2014 Cruze Headlamp Internal Optics",
+      "fastening": "헤드램프 하우징 내부 마운트",
+      "matingParts": [
+        "headlight_1",
+        "bay_headlamp_back_L"
+      ],
+      "sizeMM": [
+        240.7,
+        53.7,
+        13.9
+      ],
+      "centerMM": [
+        646.4,
+        211.8,
+        944.7
+      ],
+      "triangles": 172
+    },
+    {
+      "id": "r11_chin_spoiler",
+      "name": "전방 범퍼 하부 에어로 에어댐 (친 스포일러)",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "TPO 내충격 열가소성 엘라스토머",
+      "oemRef": "GM 95212249 (Front Bumper Lower Air Deflector 참고)",
+      "fastening": "푸시 리테이너 클립 10개",
+      "matingParts": [
+        "front_fascia",
+        "bay_lower_support"
+      ],
+      "sizeMM": [
+        1670.7,
+        21.9,
+        193.4
+      ],
+      "centerMM": [
+        0,
+        -93.5,
+        835.1
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_wiper_L",
+      "name": "운전석 앞유리 와이퍼 암 · 플랫 블레이드",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "스프링강 스파인 + 그라파이트 코팅 천연고무",
+      "oemRef": "GM 95971328 (Driver 24-inch Wiper Arm & Blade 참고)",
+      "fastening": "M10 스플라인 너트 체결",
+      "matingParts": [
+        "bay_cowl",
+        "windshield"
+      ],
+      "sizeMM": [
+        482.3,
+        62.9,
+        116.8
+      ],
+      "centerMM": [
+        223.8,
+        343.7,
+        -489
+      ],
+      "triangles": 128
+    },
+    {
+      "id": "r11_wiper_R",
+      "name": "조수석 앞유리 와이퍼 암 · 플랫 블레이드",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "스프링강 스파인 + 천연고무 블레이드",
+      "oemRef": "GM 95971329 (Passenger 18-inch Wiper Arm & Blade 참고)",
+      "fastening": "M10 스플라인 너트 체결",
+      "matingParts": [
+        "bay_cowl",
+        "windshield"
+      ],
+      "sizeMM": [
+        439.8,
+        58.9,
+        116.8
+      ],
+      "centerMM": [
+        -243.1,
+        341.7,
+        -489
+      ],
+      "triangles": 128
+    },
+    {
+      "id": "r11_door_handle_front_-1",
+      "name": "외부 도어 풀 핸들 front -1",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "도장/크롬 마감 PA66-GF30 + 내부 리턴 스프링",
+      "oemRef": "GM 13583894 (Exterior Pull Door Handle 참고)",
+      "fastening": "도어 측면 T20 리테이닝 볼트 체결",
+      "matingParts": [
+        "front_door_L",
+        "r10_door_frame_front_-1"
+      ],
+      "sizeMM": [
+        25.9,
+        25.9,
+        137.2
+      ],
+      "centerMM": [
+        -842.3,
+        206.8,
+        -1412.1
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_door_handle_rear_-1",
+      "name": "외부 도어 풀 핸들 rear -1",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "도장/크롬 마감 PA66-GF30 + 내부 리턴 스프링",
+      "oemRef": "GM 13583894 (Exterior Pull Door Handle 참고)",
+      "fastening": "도어 측면 T20 리테이닝 볼트 체결",
+      "matingParts": [
+        "rear_door_L",
+        "r10_door_frame_rear_-1"
+      ],
+      "sizeMM": [
+        25.9,
+        25.9,
+        137.2
+      ],
+      "centerMM": [
+        -842.3,
+        206.8,
+        -2446.3
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_door_handle_front_1",
+      "name": "외부 도어 풀 핸들 front 1",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "도장/크롬 마감 PA66-GF30 + 내부 리턴 스프링",
+      "oemRef": "GM 13583894 (Exterior Pull Door Handle 참고)",
+      "fastening": "도어 측면 T20 리테이닝 볼트 체결",
+      "matingParts": [
+        "front_door_R",
+        "r10_door_frame_front_1"
+      ],
+      "sizeMM": [
+        25.9,
+        25.9,
+        137.2
+      ],
+      "centerMM": [
+        842.3,
+        206.8,
+        -1412.1
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_door_handle_rear_1",
+      "name": "외부 도어 풀 핸들 rear 1",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "도장/크롬 마감 PA66-GF30 + 내부 리턴 스프링",
+      "oemRef": "GM 13583894 (Exterior Pull Door Handle 참고)",
+      "fastening": "도어 측면 T20 리테이닝 볼트 체결",
+      "matingParts": [
+        "rear_door_R",
+        "r10_door_frame_rear_1"
+      ],
+      "sizeMM": [
+        25.9,
+        25.9,
+        137.2
+      ],
+      "centerMM": [
+        842.3,
+        206.8,
+        -2446.3
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_roof_antenna",
+      "name": "루프 후단 통합형 안테나 베이스 (FM/DMB/GPS)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "ASA 내후성 커버 + PCB 증폭기",
+      "oemRef": "GM 13279184 (Roof Radio Antenna Base 참고)",
+      "fastening": "루프 내측 M14 중공 너트 체결",
+      "matingParts": [
+        "roof",
+        "r9_roof_loom"
+      ],
+      "sizeMM": [
+        35.8,
+        23.5,
+        127.2
+      ],
+      "centerMM": [
+        0,
+        930.6,
+        -2189.2
+      ],
+      "triangles": 52
+    },
+    {
+      "id": "r11_trunk_garnish",
+      "name": "트렁크 리드 크롬 가니시 · 후방 엠블럼 & 번호판 포켓",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "크롬 도금 ABS + 방수 번호판 램프 하우징",
+      "oemRef": "GM 95961792 (Rear Decklid Chrome Applique 참고)",
+      "fastening": "트렁크 인너패널 스터드 너트 4개",
+      "matingParts": [
+        "trunk_lid",
+        "rear_fascia",
+        "r9_trunk_latch"
+      ],
+      "sizeMM": [
+        636.4,
+        173,
+        9.9
+      ],
+      "centerMM": [
+        0,
+        162.1,
+        -3635.7
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_rear_reflectors",
+      "name": "리어 범퍼 반사경 (좌·우) · 하부 디퓨저 트림",
+      "system": "body",
+      "systemLabel": "외장·유리",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "PMMA 프리즘 반사경 + 무광 PP 디퓨저",
+      "oemRef": "GM 95224815 / 95224816 (Rear Bumper Reflectors 참고)",
+      "fastening": "리어 범퍼 스냅 클립 체결",
+      "matingParts": [
+        "rear_fascia"
+      ],
+      "sizeMM": [
+        1526.5,
+        79.6,
+        13.9
+      ],
+      "centerMM": [
+        0,
+        -49.7,
+        -3633.7
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "r11_chmsl_lamp",
+      "name": "보조제동등 (CHMSL · 상단 중앙 LED 스톱램프)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "2014 크루즈 외장 아이덴티티",
+      "materialSpec": "적색 PMMA 렌즈 + LED 어레이 PCB",
+      "oemRef": "GM 95229983 (Center High Mount Stop Lamp 참고)",
+      "fastening": "루프 헤더 스프링 클립 체결",
+      "matingParts": [
+        "rear_glass",
+        "r7_headliner",
+        "r9_roof_loom"
+      ],
+      "sizeMM": [
+        243.6,
+        21.9,
+        27.8
+      ],
+      "centerMM": [
+        0,
+        847.3,
+        -2351.9
+      ],
+      "triangles": 12
+    },
+    {
+      "id": "r11_battery_sensor",
+      "name": "배터리 음극 지능형 전류·SOC 홀센서",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "PBT-GF30 몰드 코어 + LIN 버스 통신 IC",
+      "oemRef": "GM 13505369 (Battery Current Sensor 참고)",
+      "fastening": "음극 케이블 일체 압착 클램프",
+      "matingParts": [
+        "battery",
+        "bay_battery_negative",
+        "bay_ground_cable"
+      ],
+      "sizeMM": [
+        45.7,
+        45.7,
+        25.9
+      ],
+      "centerMM": [
+        308.3,
+        171,
+        -211.8
+      ],
+      "triangles": 524
+    },
+    {
+      "id": "r11_megafuse_block",
+      "name": "배터리 양극 메가퓨즈 고전류 분배 블록",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "주석도금 구리 버스바 + 난연 PA66 커버",
+      "oemRef": "GM 13289599 (Battery Positive Distribution Fuse Block 참고)",
+      "fastening": "배터리 포스트 M8 너트 + 3단 스터드",
+      "matingParts": [
+        "battery",
+        "bay_battery_positive",
+        "bay_positive_cable",
+        "r9_starter_cable"
+      ],
+      "sizeMM": [
+        65.6,
+        28.8,
+        45.7
+      ],
+      "centerMM": [
+        237.7,
+        184.4,
+        -127.3
+      ],
+      "triangles": 156
+    },
+    {
+      "id": "r11_alt_pulley_clutch",
+      "name": "발전기 오버러닝 디커플러 풀리 (OAD) · 정류기 캡",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "경화강 원웨이 클러치 풀리 + PA66 정류기 커버",
+      "oemRef": "GM 13500577 (Alternator 130A OAD Pulley 참고)",
+      "fastening": "M16 스플라인 로터 축 체결",
+      "matingParts": [
+        "alternator",
+        "auxbelt"
+      ],
+      "sizeMM": [
+        113.4,
+        66.9,
+        67.6
+      ],
+      "centerMM": [
+        304.3,
+        104.4,
+        -123.3
+      ],
+      "triangles": 696
+    },
+    {
+      "id": "r11_can_backbone",
+      "name": "GM-LAN 고속 CAN-Bus 백본 통신 하니스",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "주석도금 동선 트위스트 페어 + 주름 코루게이트 튜브",
+      "oemRef": "GM Delta II High-Speed GMLAN (500 kbps) Bus Architecture",
+      "fastening": "차체 클립 및 방수 멀티 커넥터",
+      "matingParts": [
+        "ecu",
+        "abs_unit",
+        "bcm",
+        "r11_eps_ecu",
+        "r9_srs_ecu",
+        "instrument_cluster"
+      ],
+      "sizeMM": [
+        451.8,
+        292.3,
+        1020.8
+      ],
+      "centerMM": [
+        256.8,
+        87.2,
+        -771
+      ],
+      "triangles": 140
+    },
+    {
+      "id": "r11_bcm_connectors",
+      "name": "BCM 차체제어모듈 7색 멀티 커넥터 · 브래킷",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "PA66 색상 코딩 커넥터 + 스틸 마운팅 브래킷",
+      "oemRef": "GM 13589894 (Body Control Module Connector Bank 참고)",
+      "fastening": "운전석 킥패널 상부 스냅 브래킷",
+      "matingParts": [
+        "bcm",
+        "r11_can_backbone",
+        "r7_dash_loom"
+      ],
+      "sizeMM": [
+        107.4,
+        47.7,
+        77.6
+      ],
+      "centerMM": [
+        477.3,
+        125.3,
+        -626.5
+      ],
+      "triangles": 72
+    },
+    {
+      "id": "r11_ambient_temp_sensor",
+      "name": "전방 외기 온도 센서 (그릴 배면)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "NTC 서미스터 + PA66 방수 몰딩",
+      "oemRef": "GM 13583411 (Ambient Air Temperature Sensor 참고)",
+      "fastening": "범퍼 브래킷 푸시 클립",
+      "matingParts": [
+        "front_bumper_beam",
+        "plus_front_harness"
+      ],
+      "sizeMM": [
+        21.9,
+        15.9,
+        42.8
+      ],
+      "centerMM": [
+        184,
+        -9.9,
+        728.4
+      ],
+      "triangles": 60
+    },
+    {
+      "id": "r11_hood_switch",
+      "name": "본네트 열림 감지 스위치 (도난경보 연동)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "방수 IP67 마이크로스위치 + 스테인리스 플런저",
+      "oemRef": "GM 13301757 (Hood Latch Ajar Switch 참고)",
+      "fastening": "래치 바디 리벳/클립 체결",
+      "matingParts": [
+        "bay_latch",
+        "plus_front_harness"
+      ],
+      "sizeMM": [
+        19.9,
+        33.8,
+        23.9
+      ],
+      "centerMM": [
+        37.8,
+        273.5,
+        481.3
+      ],
+      "triangles": 52
+    },
+    {
+      "id": "r11_driver_airbag",
+      "name": "운전석 스티어링 휠 에어백 모듈 (수납 상태)",
+      "system": "interior",
+      "systemLabel": "실내",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "열가소성 엘라스토머(TPO) 테어심 커버 + 질소가스 인플레이터",
+      "oemRef": "GM 13322974 (Driver Steering Wheel Airbag Module - Stowed 참고)",
+      "fastening": "스프링 록 핀 2개 + 클락스프링 2단 커넥터",
+      "matingParts": [
+        "steering_wheel",
+        "steering_center",
+        "r9_srs_ecu"
+      ],
+      "sizeMM": [
+        107.4,
+        107.4,
+        27.8
+      ],
+      "centerMM": [
+        437.6,
+        308.3,
+        -845.3
+      ],
+      "triangles": 124
+    },
+    {
+      "id": "r11_side_impact_sensors",
+      "name": "B필러 측면 충돌 가속도·압력 센서 (좌·우)",
+      "system": "electrical",
+      "systemLabel": "전장",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "고시인성 옐로우 PBT-GF30 SRS 안전 하우징",
+      "oemRef": "GM 13502578 (Side Impact Satellite Sensor 참고)",
+      "fastening": "B필러 하단 M6 볼트 체결",
+      "matingParts": [
+        "r11_b_pillar_reinf",
+        "r9_srs_ecu"
+      ],
+      "sizeMM": [
+        1495.6,
+        31.8,
+        35.8
+      ],
+      "centerMM": [
+        0,
+        24.9,
+        -1690.6
+      ],
+      "triangles": 24
+    },
+    {
+      "id": "r11_rear_retractors",
+      "name": "후석 3점식 안전벨트 ELR 리트랙터 (좌·우)",
+      "system": "interior",
+      "systemLabel": "실내",
+      "group": "전장·CAN-Bus·안전",
+      "materialSpec": "아연도금 스틸 프레임 + 고장력 폴리에스터 웨빙 스풀",
+      "oemRef": "GM 13275210 / 13275211 (Rear Outboard Belt Retractors 참고)",
+      "fastening": "C필러/파셀 브래킷 M11 안전벨트 볼트 체결",
+      "matingParts": [
+        "r7_parcel_shelf",
+        "r7_rear_belt_-4",
+        "r7_rear_belt_4"
+      ],
+      "sizeMM": [
+        1119.7,
+        68.6,
+        55.7
+      ],
+      "centerMM": [
+        0,
+        252.1,
+        -2471.2
+      ],
+      "triangles": 184
+    }
+  ],
+  "limits": [
+    "R11 expands the 2014 Chevrolet Cruze 1.4T (J300 / Delta II) educational reverse-engineering model to 1,000+ assemblies while preserving R4–R10 archives and calibrated 4605×1790×1475mm exterior envelope.",
+    "Part numbers and material specs reference public GM J300/LUJ/6T40 technical literature and US replacement catalogs; Korean VIN/RPO fitment, CAD tolerances, FEA stress and full-mesh interference remain uncertified."
+  ],
+  "r9Scope": {
+    "cabin": [
+      "seat upholstery",
+      "dashboard finish",
+      "door service hardware",
+      "safety electronics",
+      "roof and trunk wiring"
+    ],
+    "hvac": [
+      "blower impeller",
+      "air-mix and distribution doors",
+      "actuators",
+      "core fins",
+      "condensate drain",
+      "expansion valve"
+    ],
+    "powertrain": [
+      "starter",
+      "throttle body",
+      "engine sensors",
+      "chain guides and tensioner",
+      "turbo service lines",
+      "transmission valve body and pump"
+    ],
+    "limits": "Major educational assemblies only. No claim of complete OEM BOM, verified 2014 Korean trim, internal clearances, or manufacturing geometry."
+  }
+}

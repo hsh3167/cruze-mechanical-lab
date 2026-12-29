@@ -1,11 +1,12 @@
 {
   "name": "cruze-mechanical-lab",
   "private": true,
-  "version": "10.1.0",
+  "version": "11.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test integration.test.mjs recovery.test.mjs r7.test.mjs r8.test.mjs r9.test.mjs r10.test.mjs motion.test.mjs",
-    "export": "node export-r10.mjs && node audit-r10.mjs && node verify-release.mjs",
+    "test": "node --test integration.test.mjs recovery.test.mjs r7.test.mjs r8.test.mjs r9.test.mjs r10.test.mjs motion.test.mjs r11.test.mjs",
+    "export": "node export-r11.mjs && node verify-release.mjs",
+    "export:r10": "node export-r10.mjs && node audit-r10.mjs && node verify-release.mjs",
     "verify": "node verify-release.mjs"
   }
 }

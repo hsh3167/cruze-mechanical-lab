@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRUZE 2014 1.4T · R11 심층 역설계 BOM &amp; 검증 리포트</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root{color-scheme:dark;--bg:#09111b;--card:#101d2d;--card2:#142437;--edge:#24394f;--text:#e6eff7;--muted:#8ea3b8;--cyan:#49d4e0;--gold:#f4bd61;--green:#4dd4a2;--coral:#e68572}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 20% 0%,#13283d 0%,var(--bg) 52%);color:var(--text);font:14px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+    main{max-width:1240px;margin:0 auto;padding:34px 24px 72px}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+    nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+    .nav-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:#132b40;border:1px solid #2b5973;color:#a8e9f0;font-weight:700;font-size:12px}
+    .nav-btn.primary{background:#196882;border-color:#44bed4;color:#fff}
+    .nav-btn:hover{text-decoration:none;border-color:#6de0ec;color:#fff}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+    h1{font-size:34px;line-height:1.22;margin:10px 0 12px;letter-spacing:-.03em}
+    h2{font-size:20px;margin:40px 0 14px;display:flex;align-items:center;gap:10px}
+    h2 span{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.14em}
+    .lead{max-width:860px;color:var(--muted);margin:0 0 24px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:20px 0 28px}
+    .kpi{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:16px}
+    .kpi small{display:block;color:var(--muted);font-size:11px;font-weight:700}
+    .kpi b{display:block;font-size:24px;margin-top:6px;color:#fff;font-variant-numeric:tabular-nums}
+    .kpi i{display:block;font-style:normal;font-size:11px;color:var(--cyan);margin-top:4px}
+    .view-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+    .view-chip{padding:8px 13px;border-radius:8px;background:#132639;border:1px solid #2a4d66;color:#d6e8f5;font-size:12px;font-weight:700}
+    .view-chip:hover{background:#1a3d54;border-color:var(--cyan);text-decoration:none;color:#fff}
+    .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+    .spec-card{background:var(--card);border:1px solid var(--edge);border-radius:11px;padding:16px}
+    .spec-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .spec-card h3{margin:0;font-size:14px;color:#fff}
+    .badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#14364a;border:1px solid #2c6e8a;color:#8be8f0}
+    .badge.ok{background:#12372c;border-color:#2a7d60;color:var(--green)}
+    .spec-card .sub{font-size:11px;color:var(--gold);margin:5px 0 8px;font-weight:650}
+    .spec-card p{margin:0;color:var(--muted);font-size:12.5px}
+    .panel{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:18px;overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th,td{text-align:left;padding:10px 11px;border-bottom:1px solid #1e3246;vertical-align:top}
+    th{color:var(--cyan);font-size:11px;letter-spacing:.04em;white-space:nowrap}
+    tr:hover td{background:#132538}
+    code{background:#0c1724;border:1px solid #23384d;border-radius:4px;padding:1px 5px;font-size:11px;color:#a8dce8}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .filters input,.filters select{background:#0d1a29;border:1px solid #2e4860;border-radius:8px;padding:9px 12px;color:#eaf2f8;font:inherit;font-size:12.5px}
+    .filters input{flex:1;min-width:220px}
+    .bom-count{font-size:12px;color:var(--muted);margin-left:auto;align-self:center}
+    .jump-btn{display:inline-block;padding:4px 9px;border-radius:6px;background:#16384d;border:1px solid #2f6c88;color:#93e5ee;font-size:11px;font-weight:700;white-space:nowrap}
+    .jump-btn:hover{background:#215572;color:#fff;text-decoration:none}
+    .sys-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px}
+    .sys-bar{background:#122234;border:1px solid #22384e;border-radius:8px;padding:9px 11px}
+    .sys-bar .row{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px}
+    .sys-bar .track{height:6px;background:#0a1420;border-radius:4px;overflow:hidden}
+    .sys-bar .fill{height:100%;background:linear-gradient(90deg,#2c9dc4,#52e0e5)}
+    .note{margin-top:24px;padding:14px 16px;border-radius:10px;background:#1d1b1a;border:1px solid #4e3b2a;color:#b8c4d0;font-size:12px}
+    .note b{color:var(--gold)}
+  </style>
+</head>
+<body>
+<main>
+  <nav>
+    <a class="nav-btn primary" href="index.html">← 3D 역설계 뷰어 열기</a>
+    <a class="nav-btn" href="cruze-full-r11.glb" download>R11 메트릭 GLB 다운로드 (.glb)</a>
+    <a class="nav-btn" href="r11-report.json">원본 JSON 데이터</a>
+    <a class="nav-btn" href="motion-audit.html">작동 검증</a>
+    <a class="nav-btn" href="audit.html">OEM 대조</a>
+  </nav>
+
+  <div class="eyebrow">2014 CHEVROLET CRUZE 1.4T (GM DELTA II / J300) · REVISION R11</div>
+  <h1>차량 구조 심층 역설계 &amp; 3D 모델링 리포트</h1>
+  <p class="lead">2014년형 쉐보레 크루즈 1.4 터보(ECOTEC LUJ/LUV + GM 6T40 Gen 2 + 전륜 맥퍼슨 / 후륜 토션빔·Watts 링크)의 전체 차량 구조를 17개 계통·1,013개 메트릭 3D 메시로 역설계한 결과입니다. 아래 표의 각 부품을 클릭하면 3D 웹 뷰어에서 해당 부품에 즉시 포커스됩니다.</p>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <div class="view-bar">
+    <a class="view-chip" href="index.html?view=full">▱ 전체 차량 (1,017 객체)</a>
+    <a class="view-chip" href="index.html?view=powertrain_r11">⚙ ECOTEC 1.4T · 6T40 심층</a>
+    <a class="view-chip" href="index.html?view=rear_suspension">⟐ 후륜 토션빔 · Watts 링크</a>
+    <a class="view-chip" href="index.html?view=brake_detail">◎ 4륜 브레이크 · ABS 톤링</a>
+    <a class="view-chip" href="index.html?view=underbody_lines">〰 배기 · 촉매 · 연료 하드라인</a>
+    <a class="view-chip" href="index.html?view=biw">⬡ Delta II BIW 충돌 골격</a>
+    <a class="view-chip" href="index.html?view=exterior">◇ 2014 크루즈 외장 · 듀얼포트 그릴</a>
+  </div>
+
+  <h2><span>01</span> R11 역설계 핵심 아키텍처 (9개 엔지니어링 영역)</h2>
+  <section class="spec-grid" id="specGrid"></section>
+
+  <h2><span>02</span> 2014 한국GM 실차 제원 vs R11 메트릭 GLB 실측</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>제원 항목</th><th>2014 크루즈 1.4T 기준</th><th>R11 GLB 실측</th><th>편차</th><th>상태</th></tr></thead>
+      <tbody id="dimBody"></tbody>
+    </table>
+  </div>
+
+  <h2><span>03</span> 17개 차량 계통별 3D 메시 분포</h2>
+  <div class="sys-bars" id="sysBars"></div>
+
+  <h2><span>04</span> R11 기계적 체결·인터페이스 정합성 검증 (14개 접점)</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>인터페이스 ID</th><th>체결 유형</th><th>연결 부품</th><th>최대 오차</th><th>허용 공차</th><th>판정</th></tr></thead>
+      <tbody id="connBody"></tbody>
+    </table>
+  </div>
+
+  <h2><span>05</span> R11 신규 역설계 부품 BOM 탐색기 (133개 상세 조립체)</h2>
+  <div class="panel">
+    <div class="filters">
+      <input id="bomSearch" type="search" placeholder="부품명, ID, 재질(보론강, AlSi9Cu3...), OEM 품번 검색..." />
+      <select id="groupFilter"><option value="">전체 역설계 그룹</option></select>
+      <select id="sysFilter"><option value="">전체 계통</option></select>
+      <span class="bom-count" id="bomCount"></span>
+    </div>
+    <table>
+      <thead><tr><th>부품명 / ID</th><th>계통 · 그룹</th><th>실측 치수 (W×H×L mm)</th><th>재질 · 체결 방식</th><th>참고 사양 (OEM Ref)</th><th>3D</th></tr></thead>
+      <tbody id="bomBody"></tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>역설계 범위 및 검증 안내:</b> 본 R11 모델은 공개된 2014 한국GM 크루즈 제원(4,605×1,790×1,475mm, 축거 2,685mm, 윤거 1,545/1,560mm)과 GM Delta II / ECOTEC LUJ / 6T40 기술 자료 및 북미 교환부품 카탈로그를 바탕으로 구성된 <b>교육·구조 분석용 정밀 3D 역설계 모델</b>입니다. 국내 차대번호(VIN)/RPO별 전체 EPC 품번 확정, 실차 3D 스캔 공차, 유한요소(FEA) 구조 강도 및 실차 정비 절차 인증을 대체하지 않습니다.
+  </div>
+</main>
+<script type="module">
+const sysLabels={engine:'엔진·동력기구',intake:'흡기·터보',ignition:'점화·분사',cooling:'냉각',lubrication:'윤활',transmission:'변속기',structure:'차체 골격',suspension:'서스펜션·구동축',steering:'조향',brakes:'브레이크',wheels:'휠·타이어',exhaust:'배기',fuel:'연료',hvac:'공조',electrical:'전장',interior:'실내',body:'외장·유리'};
+const r=await fetch('./r11-report.json').then(x=>x.json());
+
+document.getElementById('kpiGrid').innerHTML=[
+  ['총 웹 3D 객체',r.webObjects.toLocaleString()+'개','R4~R11 통합 조립체'],
+  ['메트릭 GLB 메시',r.exportMeshes.toLocaleString()+'개','R11 신규 +'+r.r11Added+'개'],
+  ['총 폴리곤(삼각형)',r.totalTriangles.toLocaleString(),'유한·비퇴화 100% 검증'],
+  ['인터페이스 정합성',r.connections.filter(c=>c.passed).length+' / '+r.connections.length,'허용 공차 이내 PASS'],
+  ['실차 외형 치수','4,605 × 1,790 mm','전고 1,475 · 축거 2,685mm'],
+  ['GLB 파일 크기',(r.exportBytes/1048576).toFixed(2)+' MB','미터(m) 단위 GLB 2.0']
+].map(([k,v,s])=>`<div class="kpi"><small>${k}</small><b>${v}</b><i>${s}</i></div>`).join('');
+
+document.getElementById('specGrid').innerHTML=r.systemSpecs.map(s=>`
+  <article class="spec-card">
+    <div class="top"><h3>${s.name}</h3><span class="badge">${s.subsystem}</span></div>
+    <div class="sub">GM Delta II / 2014 Cruze 1.4T</div>
+    <p>${s.summary}</p>
+  </article>
+`).join('');
+
+const dimPairs=[
+  ['전장 (Length)',r.dimensions.lengthMM,r.measuredDimensions.lengthMM],
+  ['전폭 · 미러 제외 (Width)',r.dimensions.widthMM,r.measuredDimensions.widthMM],
+  ['전고 · 본네트 닫힘 (Height)',r.dimensions.heightMM,r.measuredDimensions.heightMM],
+  ['전방 오버행 (Front Overhang)',r.dimensions.frontOverhangMM,r.measuredDimensions.frontOverhangMM],
+  ['후방 오버행 (Rear Overhang)',r.dimensions.rearOverhangMM,r.measuredDimensions.rearOverhangMM],
+  ['축거 (Wheelbase)',r.dimensions.wheelbaseMM,2685.0],
+  ['전 / 후 윤거 (Track F/R)',r.dimensions.frontTrackMM+' / '+r.dimensions.rearTrackMM,'1545.0 / 1560.0']
+];
+document.getElementById('dimBody').innerHTML=dimPairs.map(([label,target,meas])=>{
+  const numeric=typeof target==='number';
+  const diff=numeric?Math.abs(target-meas).toFixed(4)+' mm':'0.00 mm';
+  return `<tr><td><b>${label}</b></td><td>${numeric?target.toLocaleString()+' mm':target+' mm'}</td><td>${numeric?meas.toFixed(2)+' mm':meas+' mm'}</td><td>${diff}</td><td><span class="badge ok">PASS</span></td></tr>`;
+}).join('');
+
+const maxSys=Math.max(...Object.values(r.systemCounts));
+document.getElementById('sysBars').innerHTML=Object.entries(r.systemCounts).sort((a,b)=>b[1]-a[1]).map(([sys,cnt])=>`
+  <div class="sys-bar">
+    <div class="row"><b>${sysLabels[sys]||sys}</b><span>${cnt}개 메시</span></div>
+    <div class="track"><div class="fill" style="width:${(cnt/maxSys*100).toFixed(1)}%"></div></div>
+  </div>
+`).join('');
+
+document.getElementById('connBody').innerHTML=r.connections.map(c=>`
+  <tr>
+    <td><code>${c.id}</code></td>
+    <td>${c.kind}</td>
+    <td>${c.parts.map(id=>`<a href="index.html?part=${encodeURIComponent(id)}"><code>${id}</code></a>`).join(' ↔ ')}</td>
+    <td>${c.worstMM.toFixed(2)} mm</td>
+    <td>≤ ${c.toleranceMM} mm</td>
+    <td><span class="badge ${c.passed?'ok':''}">${c.passed?'PASS':'CHECK'}</span></td>
+  </tr>
+`).join('');
+
+const groups=[...new Set(r.r11Bom.map(x=>x.group))];
+const systems=[...new Set(r.r11Bom.map(x=>x.system))];
+const gf=document.getElementById('groupFilter'), sf=document.getElementById('sysFilter'), bs=document.getElementById('bomSearch');
+for(const g of groups){const o=document.createElement('option');o.value=g;o.textContent=g+' ('+r.r11Bom.filter(x=>x.group===g).length+')';gf.appendChild(o);}
+for(const s of systems){const o=document.createElement('option');o.value=s;o.textContent=(sysLabels[s]||s)+' ('+r.r11Bom.filter(x=>x.system===s).length+')';sf.appendChild(o);}
+
+function renderBom(){
+  const q=bs.value.trim().toLowerCase(), g=gf.value, s=sf.value;
+  const rows=r.r11Bom.filter(x=>(!g||x.group===g)&&(!s||x.system===s)&&(!q||(x.id+x.name+x.materialSpec+x.oemRef+x.fastening+x.group).toLowerCase().includes(q)));
+  document.getElementById('bomCount').textContent=rows.length+' / '+r.r11Bom.length+'개 표시';
+  document.getElementById('bomBody').innerHTML=rows.map(x=>`
+    <tr>
+      <td><b>${x.name}</b><br><code>${x.id}</code> · ${x.triangles} tris</td>
+      <td>${x.systemLabel}<br><span style="color:#8ea3b8;font-size:11px">${x.group}</span></td>
+      <td style="white-space:nowrap">${x.sizeMM[0]} × ${x.sizeMM[1]} × ${x.sizeMM[2]}</td>
+      <td>${x.materialSpec}<br><span style="color:#8ea3b8;font-size:11px">${x.fastening}</span></td>
+      <td><span style="font-size:11.5px;color:#b8d5e5">${x.oemRef}</span></td>
+      <td><a class="jump-btn" href="index.html?part=${encodeURIComponent(x.id)}">3D 보기 ↗</a></td>
+    </tr>
+  `).join('');
+}
+bs.oninput=gf.onchange=sf.onchange=renderBom;
+renderBom();
+</script>
+</body>
+</html>

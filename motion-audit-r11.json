@@ -1,0 +1,36 @@
+{
+  "revision": "R11",
+  "method": "Sampled rendered Float32 affine transforms and every vertex across R11 steering, suspension, Watts linkage, 4 doors/beams/handles, wipers, and 6 four-stage service presets",
+  "groups": [
+    {
+      "name": "steering-suspension-watts",
+      "states": 117,
+      "parts": 147,
+      "partPoses": 17199
+    },
+    {
+      "name": "doors-windows-beams",
+      "states": 121,
+      "parts": 84,
+      "partPoses": 10164
+    },
+    {
+      "name": "wipers",
+      "states": 11,
+      "parts": 2,
+      "partPoses": 22
+    },
+    {
+      "name": "service-stages-6",
+      "states": 102,
+      "parts": 372,
+      "partPoses": 6324
+    }
+  ],
+  "partPoses": 33709,
+  "transformedVertices": 16744024,
+  "maxAnchorErrorMM": 0.00009647025163817663,
+  "toleranceMM": 0.01,
+  "passed": true,
+  "failures": []
+}
